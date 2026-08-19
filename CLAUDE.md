@@ -69,6 +69,8 @@ cd frontend; npm run typecheck; npm run lint; npm run test
 - Migrate the DB before running the backend, or DB-backed routes return 500 with "unable to open database file".
 - **Bare `uv sync` STRIPS optional extras from the venv** (removes torch/diffusers → phantom mypy `unused-ignore` errors in `image_gen/animate.py` + GPU-test skips). After any pyproject/lock change: `uv sync --extra image_gen`. The `tts` extra stays UNINSTALLED until the operator runs Phase Z M1 (stub tests + lazy-import tests assume the base env).
 - **TTS clips are best-effort by design.** `spoken_audio_url` may 404 until the background worker renders; the kiosk falls back to Web Speech (sentence-boundary truncation). Never enqueue TTS in the propose path.
+- **The eval regression gate cannot currently fail.** `tests/fixtures/eval/baseline_scores.json` is 20/20 `placeholder:true`, so the CI comparison always returns `passed=True`. Cause: `judge_scores_json` is NULL on all 9,202 `labeled_events` rows (the judge silently no-ops without an on-disk OAuth token), which also makes `eval_dump --sft-export` emit 0 rows. Do not read a green eval gate as evidence until a real baseline is written. (Verified 2026-08-18.)
+- **Image-gen's free-VRAM floor is enforced only at boot.** `image_gen/worker.py` calls `is_image_gen_capable(check_free_vram=False)` per job, so a process that eats VRAM *after* boot (e.g. a local LLM) will not trigger the graceful Tier-C CPU-composite fallback — the job OOMs and opens the breaker instead. Fix before any co-residency experiment. Related: `ANIMATOR_TIMEOUT_SEC` (`ai/animator.py:29`) is declared but referenced nowhere, so the approve path can hang for the client's full 60 s transport timeout. (Both verified 2026-08-18.)
 
 ## Pointers
 
@@ -81,5 +83,6 @@ cd frontend; npm run typecheck; npm run lint; npm run test
 - SWR re-review (latest, 2026-06-17): `documentation/plan/archive/sonnet-window-revisit-plan.md` + `sonnet-window-revisit-findings.md` — Opus re-review of the Sonnet-window phases (R/S/T/U/V + launcher) at master `f6db361`; #238-243 closed; open follow-ups #244 (kiosk parent-token) + #245 (OFFLINE Claude-call bypass)
 - Phase V plan: `documentation/plan/awaiting-uat/phase-v-plan.md` — hybrid SVD-idle + CSS slot-entry; V1/V2 code DONE, V3 iPad UAT (#237) pending operator. (Phase U `documentation/plan/archive/phase-u-plan.md` superseded — AnimateDiff abandoned.)
 - Phase T plan: `documentation/plan/awaiting-uat/phase-t-plan.md` — T1 bundled iPad UAT (#223) + T4 catalog UAT (#226) pending; umbrella #222 open
+- Local-model research (Phase E decision input, 2026-08-18): `documentation/research/2026-08-18-local-model-vs-claude-research.md` — can a 4-bit local Qwen replace Claude while sharing the 8 GB card with SD 1.5? Verdict: no on VRAM as built, no on stock Qwen2.5 persona fidelity, yes on constrained decoding being ~free. The 4 verified defects it found are recorded under Gotchas above.
 - Operator runbooks: `documentation/operator/`
 - README: `README.md`
