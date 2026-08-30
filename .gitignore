@@ -152,3 +152,6 @@ logs/
 # Operator scratch
 zzscratch.txt
 .plan-expedite-state
+
+# Session-local task state (per-session model, 2026-08-30) - derived rollup + per-session files
+.claude/task-state/
