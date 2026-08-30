@@ -416,3 +416,14 @@ kiosk never computes hashes.
   | (6) Gesture unlock from PIN gate | No dead first tap; ALSO verify a JokeStep AUTOPLAY clip plays without a preceding tap (cached-PIN reload skips priming — known risk) |
   | (7) Choice-label read-aloud | Plays clips (index-aligned per choice) |
   | Wrap | UAT run doc under `documentation/runs/`; defects filed as issues; non-blocking cosmetics may fold into the next bundle |
+
+### Desk-side run record — 2026-08-23 (appended 2026-08-30)
+
+M1 + M2 desk-side portions executed as the storytime pre-plan prerequisite gate; full
+evidence in [`runs/2026-08-23-phase-z-m1-m2-desk.md`](../../runs/2026-08-23-phase-z-m1-m2-desk.md).
+Results: `tts` extra installed (kokoro-onnx 0.5.0; synced together with `image_gen` — a
+single-extra sync strips the other), models downloaded, **32/32 audition WAVs rendered**
+(CPU RTF ≈ 0.35), and the M2 round trip (propose → approve → worker render → 200
+`audio/wav` serve) **PASS** on the real engine against an isolated DB. Remaining before
+#10/#11 close: operator audition listen + casting sign-off (M1) and one audible clip
+spot-check (M2). M3 (#12) unchanged.
