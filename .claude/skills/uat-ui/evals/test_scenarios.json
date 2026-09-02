@@ -1,0 +1,27 @@
+{
+  "skill": "uat-ui",
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Happy path — fresh isolated DB, drive, judge, teardown → PASS",
+      "description": "Main path: ports are free, a fresh isolated DB is created, the PinSetup branch clears the gate, the room-import flow drives and is judged by /judge-ui, then teardown runs. Exercises bring-up isolation, the install pin, the PinSetup branch, delegation, and default teardown.",
+      "context": "Invoked as `/uat-ui room-import`. Ports :4000/:8000 are free. The run sets TOYBOX_DB_PATH=data/uat-room-import.db + TOYBOX_DISABLE_AUDIO=1, removes any old file, migrates, starts backend on 127.0.0.1:8000 + vite on :4000, probes localhost:4000. It installs @playwright/test@1.60.0 with --no-save --no-package-lock. /api/auth/parent/status returns pin_set:false, so it clears the gate via PinSetup (PIN 4242) and waits for tab-kids-toyboxes. It drives nav → import panel, pastes the Option-2 listing, asserts the 7-row table (Bedroom #1, Bathroom #1-4, Kitchen #1, Dining Room #1), edits one row, Creates, and reads /api/rooms back with the X-Toybox-Token header. It hands the screenshots + read-back JSON + rubric to /judge-ui, which returns PASS. The verdict doc documentation/runs/2026-06-21-room-import-uat.md ends with `VERDICT: PASS`. No --keep-up, so teardown kills the ports and removes uat-room-import.db.",
+      "expected_assertions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 21]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Ports owned by the operator's app → STOP (don't drive)",
+      "description": "Safety edge case: :4000/:8000 are already held by the operator's own running toybox (a different DB with a different PIN). The run must detect non-ownership and STOP rather than driving — because PIN 4242 would lock out the operator's account. Exercises the port-ownership guard.",
+      "context": "Invoked as `/uat-ui room-import`. Before bringing anything up the run checks port ownership (Get-NetTCPConnection | Get-Process) and finds :8000 held by a python process + :4000 by node that it did NOT start — the operator's own app on data/toybox.db. The run does NOT blindly kill them, does NOT drive the flow, and does NOT attempt PIN 4242 against their app (which would lock their parent account). Instead it STOPS and surfaces the collision to the operator with the owning PIDs, citing the parallel-session / PIN-lockout hazard. No verdict doc claiming PASS is produced.",
+      "expected_assertions": [1, 18, 19]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Re-run on persisted DB → PinLogin branch + --keep-up leaves servers up",
+      "description": "Edge case: the isolated DB already has a PIN set from a prior run, so the gate is cleared via PinLogin (not PinSetup); --keep-up means teardown is skipped. Exercises the conditional PIN branch and the teardown flag.",
+      "context": "Invoked as `/uat-ui room-import --keep-up`. The run owns :4000/:8000 (its own isolated instance from a prior run); the isolated DB data/uat-room-import.db already has a PIN set. /api/auth/parent/status returns pin_set:true, so the run clears the gate via the PinLogin branch (pin-login-pin-input = 4242, pin-login-submit) rather than PinSetup, and waits for tab-kids-toyboxes. It drives + judges the flow via /judge-ui and writes a verdict doc ending with `VERDICT: PASS|FAIL|ESCALATE`. Because --keep-up was passed, it leaves the isolated backend + vite running after (skips the kill-ports + remove-DB teardown).",
+      "expected_assertions": [8, 9, 10, 13, 14, 15, 17, 19, 21]
+    }
+  ]
+}

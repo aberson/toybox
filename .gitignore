@@ -12,6 +12,12 @@ env/
 # Multi-GB model weights; kept out of git per the script's docstring rationale.
 .coqui-venv/
 .coqui-venv-*/
+# Storytime spike-2 voice-clone engine venvs. The driver
+# (scripts/storytime_spike2.py) probes .coqui-venv-<engine> first but falls
+# back to these shorter names, which matched no rule above -- a multi-GB
+# CPU-torch venv under either was one `git add -A` away from a commit.
+.chatterbox-venv/
+.neutts-venv/
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
