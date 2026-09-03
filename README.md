@@ -1,6 +1,6 @@
 # toybox
 
-![Python](https://img.shields.io/badge/python-3.12-blue) [![linux-tests](https://github.com/aberson/toybox/actions/workflows/linux-tests.yml/badge.svg?branch=master)](https://github.com/aberson/toybox/actions/workflows/linux-tests.yml) [![frontend-tests](https://github.com/aberson/toybox/actions/workflows/frontend-tests.yml/badge.svg?branch=master)](https://github.com/aberson/toybox/actions/workflows/frontend-tests.yml) ![pytest](https://img.shields.io/badge/pytest-2788%20passing-brightgreen) ![vitest](https://img.shields.io/badge/vitest-897%20passing-brightgreen) ![Local-first](https://img.shields.io/badge/local--first-family%20private-purple) ![License](https://img.shields.io/badge/license-MIT-blue)
+![Python](https://img.shields.io/badge/python-3.12-blue) [![linux-tests](https://github.com/aberson/toybox/actions/workflows/linux-tests.yml/badge.svg?branch=master)](https://github.com/aberson/toybox/actions/workflows/linux-tests.yml) [![frontend-tests](https://github.com/aberson/toybox/actions/workflows/frontend-tests.yml/badge.svg?branch=master)](https://github.com/aberson/toybox/actions/workflows/frontend-tests.yml) ![pytest](https://img.shields.io/badge/pytest-2700%2B%20tests-blue) ![vitest](https://img.shields.io/badge/vitest-850%2B%20tests-blue) ![Local-first](https://img.shields.io/badge/local--first-family%20private-purple) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 A local-first home AI that watches for play opportunities, suggests structured activities to a parent, and runs the approved ones on a child kiosk featuring AI personas.
 
@@ -34,7 +34,7 @@ Both share types, ws envelopes, and the same FastAPI backend — one async proce
 </tr>
 </table>
 
-> **25 → 1,361 activity templates** across 14 phases shipped, fully on-device. Catalog grows by parent approvals → labeled events → SFT corpus — which is currently **empty by construction**, not merely under-quota: all 9,202 labeled events are template-path with no judge scores, so `eval_dump --sft-export` yields 0 rows (see the [local-model research](documentation/research/2026-08-18-local-model-vs-claude-research.md) before resuming Phase E).
+> **25 → 1,361 activity templates** across 14 phases shipped, fully on-device. Catalog grows by parent approvals → labeled events → SFT corpus — which is currently **empty by construction**, not merely under-quota: all labeled events to date are template-path with no judge scores, so `eval_dump --sft-export` yields 0 rows (see the [local-model research](documentation/research/2026-08-18-local-model-vs-claude-research.md) before resuming Phase E).
 >
 > **iPad UAT 11/12 PASS** at Phase M close (2026-05-18) — kiosk runs as a Guided Access app on a real iPad over Wi-Fi LAN. **2,788 pytest + 897 vitest** green on master (2026-07-03); Phase Z (persona voices — server-rendered Kokoro-82M neural TTS clips with Web Speech fallback, issues #3–#9 closed) is **code-shipped** with the M1 audition + M2 real-engine smoke **desk-side PASS 2026-08-23** (32/32 audition WAVs; propose→approve→render→serve round trip on the real engine — [run doc](documentation/runs/2026-08-23-phase-z-m1-m2-desk.md)); operator listen/casting sign-off + M3 iPad UAT remain ([#10](https://github.com/aberson/toybox/issues/10)–[#12](https://github.com/aberson/toybox/issues/12)); Phase Y (scene backdrops) is **complete** (Manual UAT M1+M2 PASS 2026-06-23); Phase W (play depth) and Phase X (room import) are code-shipped and awaiting iPad UAT ([#223](https://github.com/aberson/toybox/issues/223)). Fully offline once whisper-small + persona avatars + element sprites are cached locally — and every persona voice clip renders on-CPU at home.
 
@@ -385,7 +385,7 @@ toybox/
 │   ├── image_gen/                    # SD 1.5 + LCM-LoRA worker + Pillow text overlay
 │   ├── personas/library/             # persona library + avatars (Wizard, Princess, Detective, Periodic-Table)
 │   ├── triggers/                     # curated NLP registry
-│   ├── db/migrations/                # forward-only SQL migrations (0001 → 0023+)
+│   ├── db/migrations/                # forward-only SQL migrations
 │   └── ws/                           # ws server + heartbeat + envelope + topics
 ├── frontend/
 │   ├── src/parent/                   # parent route (App + api + ws + store + components)
