@@ -114,7 +114,7 @@ extension per stem (`mom_take1.m4a` **or** `mom_take1.wav`, never both).
 Put all ten files in one place:
 
 ```
-C:\Users\abero\dev\toybox\data\storytime\raw-recordings\
+$env:USERPROFILE\dev\toybox\data\storytime\raw-recordings\
 ```
 
 That directory is gitignored, so family voice audio is never committed. Drop
@@ -181,18 +181,18 @@ Take your time -- these are not timed.
 The two files on disk are the authority. To print them into the terminal:
 
 ```powershell
-cd C:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 Get-Content data\storytime\spike2\pages\page_p1.txt, data\storytime\spike2\pages\page_p2.txt
 ```
 
 Or open each one in Notepad, which is easier to read from at arm's length:
 
 ```powershell
-notepad C:\Users\abero\dev\toybox\data\storytime\spike2\pages\page_p1.txt
+notepad $env:USERPROFILE\dev\toybox\data\storytime\spike2\pages\page_p1.txt
 ```
 
 ```powershell
-notepad C:\Users\abero\dev\toybox\data\storytime\spike2\pages\page_p2.txt
+notepad $env:USERPROFILE\dev\toybox\data\storytime\spike2\pages\page_p2.txt
 ```
 
 ### Page 1 -- read this into `mom_page1` / `dad_page1`

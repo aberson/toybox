@@ -485,14 +485,14 @@ New component [`frontend/src/child/components/RewardStep.tsx`](../../../frontend
 **Prerequisites** (one-time per fresh checkout):
 
 ```powershell
-# From c:\Users\abero\dev\toybox\
+# From $env:USERPROFILE\dev\toybox\
 uv sync
 cd frontend; npm install; cd ..
 # Parent PIN already set from earlier phases. LAN IP via ipconfig:
 $env:TOYBOX_LAN_IP = "192.168.1.42"
 ```
 
-**Operator commands** (run from `c:\Users\abero\dev\toybox\` each session):
+**Operator commands** (run from `$env:USERPROFILE\dev\toybox\` each session):
 
 ```powershell
 uv run python -m toybox.db.migrate

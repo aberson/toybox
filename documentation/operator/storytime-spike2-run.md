@@ -95,7 +95,7 @@ Run the driver with the project venv's interpreter **directly**:
 Run in: this window @ toybox - Model: Opus (default)
 
 ```powershell
-cd C:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 .venv\Scripts\python.exe scripts\storytime_spike2.py --help
 ```
 
@@ -174,7 +174,7 @@ evening.
 Run in: this window @ toybox - Model: Opus (default)
 
 ```powershell
-cd C:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 .venv\Scripts\python.exe scripts\storytime_spike2.py --self-test --engines chatterbox
 ```
 
@@ -499,7 +499,7 @@ Observe:
     re-running redraws it. 3 prior draw(s) were made against these same recordings (0
     abandoned before a tier was derived). A tier that appears on run #4 is weaker evidence
     than the same tier on run #1.
-    Ledger: C:\Users\abero\dev\toybox\data\storytime\spike2\audition-run-ledger.json
+    Ledger: $env:USERPROFILE\dev\toybox\data\storytime\spike2\audition-run-ledger.json
   ```
 
   The number is reserved **before** rendering starts, keyed to the **reference set** (its
@@ -567,7 +567,7 @@ Observed on 2026-08-31 against a real sealed render dir:
 
 ```text
 toybox storytime spike 2 -- manifest integrity check (R1)
-  dir: C:\Users\abero\dev\toybox\data\storytime\spike2\selftest\src
+  dir: $env:USERPROFILE\dev\toybox\data\storytime\spike2\selftest\src
   OK: every clip's sha256 matches its bytes; the seal-v2 seal matches the attributions AND
   the decision-bearing top-level fields (mode, impostor_tier, gate4_valid, go_capable,
   parent_voices, engines, seed); every row carries the text gate's own wer_gated/wer_checks

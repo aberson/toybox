@@ -1,6 +1,6 @@
 # toybox-storytime — Child kiosk investigation (frontend/src/child/)
 
-Date: 2026-08-23. Repo: c:/Users/abero/dev/toybox @ master (d0b64ea). All paths absolute.
+Date: 2026-08-23. Repo: $env:USERPROFILE/dev/toybox @ master (d0b64ea). All paths absolute.
 
 ## 1. Kiosk architecture snapshot
 

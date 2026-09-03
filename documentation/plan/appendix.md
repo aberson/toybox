@@ -349,7 +349,7 @@ Inherits from `dev/AGENTS.md`. Project-specific:
 @AGENTS.md
 
 # Toybox-specific notes for Claude Code
-- Project root: `c:\Users\abero\dev\toybox\`
+- Project root: `$env:USERPROFILE\dev\toybox\`
 - Plan: `documentation/plan.md` is the source of truth
 - Phase boundaries: never mix phase-A work with phase-B work in one PR
 - When in doubt about ws topic shapes or DB schema, re-read the plan section, don't infer

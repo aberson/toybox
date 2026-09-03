@@ -3,7 +3,7 @@
 - **Date:** 2026-05-11
 - **Phase:** I (transcript retention + display refresh)
 - **Master at start of UAT:** `3d7c383` (I1+I2+I3+I4 all merged)
-- **Operator:** abero
+- **Operator:** aberson
 - **Device:** iPad on LAN, Safari → `http://<TOYBOX_LAN_IP>:4000/parent`
 - **Verdict:** ✅ PASS
 

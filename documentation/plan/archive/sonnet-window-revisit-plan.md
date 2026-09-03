@@ -85,7 +85,7 @@ Row: `commit | verdict (OK | needs-fix | reverted) | note`.
 
 ## Procedure (per commit, inside each step)
 
-1. `git -C c:/Users/abero/dev/toybox show <sha>` — read the full diff.
+1. `git -C $env:USERPROFILE/dev/toybox show <sha>` — read the full diff.
 2. Judge: intent preserved? load-bearing dropped? safety/security regression?
 3. Record verdict in the findings doc; apply fixes in-step for needs-fix/revert.
 

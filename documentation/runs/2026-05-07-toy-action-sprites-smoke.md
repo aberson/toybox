@@ -31,7 +31,7 @@ Faulting application name: python.exe (CPython 3.12, uv-managed)
 Faulting module name:      c10.dll  (PyTorch 2.6.0 native runtime)
 Exception code:            0xc0000005    (access violation)
 Fault offset:              0x000000000007f804   (IDENTICAL across all 3 crashes)
-Faulting module path:      C:\Users\abero\dev\toybox\.venv\Lib\site-packages\torch\lib\c10.dll
+Faulting module path:      $env:USERPROFILE\dev\toybox\.venv\Lib\site-packages\torch\lib\c10.dll
 ```
 
 Timeline of crashes (PT → UTC for cross-ref to DB `updated_at`):

@@ -34,7 +34,7 @@ plan — each file ends with open questions, not a commitment.
 ## Per-agent grounding (each sub-agent reads, for real — no invented refs)
 - `toybox/CLAUDE.md` (project overview, stack, gotchas).
 - `toybox/.claude/rules/*.md` (esp. `frontend-ui.md`, `code-quality.md`).
-- Workspace memory: `C:\Users\abero\.claude\projects\c--Users-abero-dev-toybox\memory\MEMORY.md`
+- Workspace memory: `$env:USERPROFILE\.claude\projects\c--Users-x-dev-toybox\memory\MEMORY.md`
   and topic-relevant `project_*.md` (kids profiles, phase statuses) /
   `feedback_*.md`.
 - SD capability: `src/toybox/image_gen/{pipeline,worker,models}.py`.

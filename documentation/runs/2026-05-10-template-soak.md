@@ -33,7 +33,7 @@ If validation fails ≥30% of attempts, agent stops and reports.
 
 - Status: dispatched
 - Output file: `src/toybox/activities/templates/branching/boredom_soak.json`
-- Worktree: `C:/Users/abero/dev/worktree_soak_boredom_1778390866`
+- Worktree: `$env:USERPROFILE/dev/worktree_soak_boredom_1778390866`
 - Branch: `soak-boredom-1778390866`
 - batch 1 committed (10 valid, 0 failed): late-twist x6 (lighthouse/treasure/jungle/post-office/haunted/lab) + convergent x4 (blanket-fort/circus/robot/chef)
 - batch 2 committed (10 valid, 0 failed): late-twist x5 (weather/artgallery/dragon/volcano/hotair) + convergent x5 (detective/train/underwater/carwash/orchestra)
@@ -63,7 +63,7 @@ If validation fails ≥30% of attempts, agent stops and reports.
 
 - Status: dispatched
 - Output file: `src/toybox/activities/templates/branching/request_play_soak.json`
-- Worktree: `C:/Users/abero/dev/worktree_soak_play_1778390866`
+- Worktree: `$env:USERPROFILE/dev/worktree_soak_play_1778390866`
 - Branch: `soak-play-1778390866`
 - batch 1 committed (10 valid, 0 failed): mix of late-twist (pirate/jungle/secret-agent/volcano) and convergent (underwater/dino/circus/robot)
 - batch 2 committed (10 valid, 0 failed): late-twist (wizard/superhero/camping/carwash/detective/haunted) + convergent (train/chef/zoo/olympic)
@@ -93,7 +93,7 @@ If validation fails ≥30% of attempts, agent stops and reports.
 
 - Status: dispatched
 - Output file: `src/toybox/activities/templates/branching/request_story_soak.json`
-- Worktree: `C:/Users/abero/dev/worktree_soak_story_1778390866`
+- Worktree: `$env:USERPROFILE/dev/worktree_soak_story_1778390866`
 - Branch: `soak-story-1778390866`
 - batch 1 committed (10 valid, 0 failed): late-twist x6 (dragon/lostkey/starwhale/attic/snowfox/robotgarden) + convergent x3 (river/thiefcake/marketmouse) + short choice x1 (quietsong)
 - batch 2 committed (10 valid, 0 failed): late-twist x6 (lighthouse/libraryowl/chimneymouse/lostshoe/paperboat/baker) + convergent x3 (threebridges/singingsoup/kitewind) + short x1 (pebblepocket)
@@ -124,7 +124,7 @@ If validation fails ≥30% of attempts, agent stops and reports.
 
 - Status: dispatched
 - Output file: `src/toybox/activities/templates/branching/request_activity_soak.json`
-- Worktree: `C:/Users/abero/dev/worktree_soak_activity_1778390866`
+- Worktree: `$env:USERPROFILE/dev/worktree_soak_activity_1778390866`
 - Branch: `soak-activity-1778390866`
 - batch 1 committed (10 valid, 0 failed): late-twist x5 (fort/paperplane/pebblegarden/drawmonster/treasuremap) + convergent x5 (colorhunt/sortbysize/obstacle/potion/kitchenchef)
 - batch 2 committed (10 valid, 0 failed): late-twist x5 (rocket/marble/nature/zoo/shadow) + convergent x5 (dance/papercity/recipe/animalstack/balloon)

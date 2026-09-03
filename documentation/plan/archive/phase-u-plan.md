@@ -374,7 +374,7 @@ netstat -ano | findstr ":8000"
 
 First, pre-download the motion adapter if not already cached:
 ```powershell
-cd C:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 uv run python -m toybox.image_gen.animate --download
 ```
 

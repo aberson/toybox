@@ -3,7 +3,7 @@
 - **Date:** 2026-05-16
 - **Phase:** K (roles + songs + jokes + voice)
 - **Master at start of UAT:** `d89b6d1` (K1-K17 substrate + 4 post-K17 patches: dispatcher trigger_phrase fix [`64fbedd`], per-toy `allowed_roles` [`5a047ea`, `b1248a7`], per-toy active toggle [`b0791b8`], UAT prep [`ad38aa5`])
-- **Operator:** abero
+- **Operator:** aberson
 - **Device:** iPad on LAN, Safari → `http://<TOYBOX_LAN_IP>:4000/parent` + `/child`
 - **Verdict:** ✅ PASS (substrate ships; two cosmetic defects filed, neither ship-blocking)
 

@@ -3,7 +3,7 @@
 - **Date:** 2026-05-18 (staged; UAT execution pending)
 - **Phase:** N (element_microgame template shape + D1/D2 fold-ins)
 - **Master at start of UAT:** `a4ae931` (N0 + N0b + N1-prep + N1 + N1.5 + N2 + N3 + N4 + N5 all shipped)
-- **Operator:** abero
+- **Operator:** aberson
 - **Device:** iPad on LAN, Safari → `http://<TOYBOX_LAN_IP>:4000/parent` + `/child`
 - **Verdict:** ⏳ pending
 
@@ -106,12 +106,12 @@ From N5 smoke gate (#175) primary-source review — UAT may surface real-world s
 
 ```powershell
 # Backend (in one shell)
-cd C:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 $env:TOYBOX_LAN_IP = "<your-lan-ip>"  # check via ipconfig
 uv run python -m toybox.main --host 0.0.0.0 --port 8000
 
 # Frontend (in another shell)
-cd C:\Users\abero\dev\toybox\frontend
+cd $env:USERPROFILE\dev\toybox\frontend
 npm run dev
 
 # Then on iPad: Safari -> http://<TOYBOX_LAN_IP>:4000/parent

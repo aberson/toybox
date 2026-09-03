@@ -3,7 +3,7 @@
 - **Date:** 2026-06-23
 - **Phase:** Y (scene backdrops + per-child scene selection)
 - **Code under test:** master `f878eb7` (Y1–Y8 merged); docs/checkpoints through `10b33c4`
-- **Operator:** abero
+- **Operator:** aberson
 - **Device (M2):** iPad on LAN, Safari → child kiosk
 - **Verdict:** ✅ **PASS** (M1 + M2 both pass; no defects filed)
 

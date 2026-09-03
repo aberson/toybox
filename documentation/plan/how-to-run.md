@@ -21,7 +21,7 @@
 ## First-time setup
 
 ```powershell
-cd c:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 
 # Python deps
 uv sync

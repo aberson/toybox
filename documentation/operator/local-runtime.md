@@ -146,7 +146,7 @@ by default. If you want the storage on `data/models/` per the plan's
 convention, set `OLLAMA_MODELS` to your preferred path **before** pulling:
 
 ```powershell
-[Environment]::SetEnvironmentVariable("OLLAMA_MODELS", "C:\Users\abero\dev\toybox\data\models\ollama", "User")
+[Environment]::SetEnvironmentVariable("OLLAMA_MODELS", "$env:USERPROFILE\dev\toybox\data\models\ollama", "User")
 ```
 
 (Restart `ollama serve` after changing this.)
@@ -328,7 +328,7 @@ Install path:
 ```
 
 Then download GGUFs directly from HuggingFace (not via Ollama) to a known
-path, e.g. `C:\Users\abero\dev\toybox\data\models\gguf\`, and serve:
+path, e.g. `$env:USERPROFILE\dev\toybox\data\models\gguf\`, and serve:
 
 ```powershell
 llama-server --host 127.0.0.1 --port 8080 `

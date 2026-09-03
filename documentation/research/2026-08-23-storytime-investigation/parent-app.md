@@ -1,6 +1,6 @@
 # toybox-storytime — Parent-app frontend investigation
 
-Date: 2026-08-23. Scope: `frontend/src/parent/` (+ shared, child precedents), for scoping a new "Storytime" feature (AI storybooks, paged reader, parent voice cloning, new parent-app tab). All paths absolute under `c:/Users/abero/dev/toybox/`.
+Date: 2026-08-23. Scope: `frontend/src/parent/` (+ shared, child precedents), for scoping a new "Storytime" feature (AI storybooks, paged reader, parent voice cloning, new parent-app tab). All paths absolute under `$env:USERPROFILE/dev/toybox/`.
 
 ---
 
@@ -44,7 +44,7 @@ Kiosk-side note (out of AREA but the seam matters): the child reader would NOT b
 
 ## 2. Q2 — Which parts of the parent-feature-flag pattern apply
 
-The project skill `c:/Users/abero/dev/toybox/.claude/skills/add-parent-feature-flag/SKILL.md` (395 lines, with eval suite) is the authoritative recipe, verified against the shipped `neural_voice_enabled` flag end-to-end. For a `storytime_enabled` boolean gate, **all 9 steps apply verbatim**:
+The project skill `$env:USERPROFILE/dev/toybox/.claude/skills/add-parent-feature-flag/SKILL.md` (395 lines, with eval suite) is the authoritative recipe, verified against the shipped `neural_voice_enabled` flag end-to-end. For a `storytime_enabled` boolean gate, **all 9 steps apply verbatim**:
 
 - Step 0 naming: `storytime_enabled` / `storytime-enabled` / `STORYTIME_ENABLED_DEFAULT` / `StorytimeEnabled`.
 - Steps 1-4 backend: core module `src/toybox/core/storytime_enabled.py` (clone `clickable_words_enabled.py`; storage lives once in `_feature_flag.py`), per-flag router `src/toybox/api/storytime_enabled_settings.py` (GET unauthenticated, PUT parent-scoped, **no** If-Match-Version), `app.py` include_router in the alphabetical boolean cohort + comment count bump, migration `00NN_storytime_enabled.sql` seeding string `'true'`/`'false'` via INSERT OR IGNORE (max version is 0031 as of Phase Z — re-derive at build time).

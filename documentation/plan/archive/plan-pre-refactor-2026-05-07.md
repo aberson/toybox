@@ -986,7 +986,7 @@ Manual type sync between Pydantic models and `frontend/src/shared/types.ts` drif
 ### First-time setup
 
 ```powershell
-cd c:\Users\abero\dev\toybox
+cd $env:USERPROFILE\dev\toybox
 
 # Python deps
 uv sync
@@ -1414,7 +1414,7 @@ What to look for table is "if X happens, run Y"; the operator doc holds the full
 
 #### Manual M2.5 — v1 bundled UI smoke (release gate before Phase E)
 
-**Why bundled:** per the autonomous-build operating mode (see [`feedback_autonomous_build_bundled_ui.md`](../../../.claude/projects/c--Users-abero-dev/memory/feedback_autonomous_build_bundled_ui.md)) steps 16, 17, 18, 21, 22, 23, 24 ran with `--reviewers code` (no runtime `--ui` reviewer). Their `Status:` notes each defer "visual UI verification pending bundled test pass". M2.5 is that pass — the v1 release gate before Phase E begins.
+**Why bundled:** per the autonomous-build operating mode (see [`feedback_autonomous_build_bundled_ui.md`](../../../.claude/projects/c--Users-x-dev/memory/feedback_autonomous_build_bundled_ui.md)) steps 16, 17, 18, 21, 22, 23, 24 ran with `--reviewers code` (no runtime `--ui` reviewer). Their `Status:` notes each defer "visual UI verification pending bundled test pass". M2.5 is that pass — the v1 release gate before Phase E begins.
 
 **Scope (v1):** steps 16, 17, 18, 21, 22, 23, 24. **Out of scope:** step 29 (E5) — not built yet; will be covered by a future bundled pass when Phase E lands.
 
@@ -2369,7 +2369,7 @@ Inherits from `dev/AGENTS.md`. Project-specific:
 @AGENTS.md
 
 # Toybox-specific notes for Claude Code
-- Project root: `c:\Users\abero\dev\toybox\`
+- Project root: `$env:USERPROFILE\dev\toybox\`
 - Plan: `documentation/plan.md` is the source of truth
 - Phase boundaries: never mix phase-A work with phase-B work in one PR
 - When in doubt about ws topic shapes or DB schema, re-read the plan section, don't infer

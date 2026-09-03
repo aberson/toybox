@@ -1,6 +1,6 @@
 # toybox-storytime — backend API / worker / auth investigation
 
-Investigated 2026-08-23 at master (post-`d0b64ea`). All paths absolute under `c:/Users/abero/dev/toybox/`.
+Investigated 2026-08-23 at master (post-`d0b64ea`). All paths absolute under `$env:USERPROFILE/dev/toybox/`.
 
 ---
 

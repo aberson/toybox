@@ -4,7 +4,7 @@
 >
 > **Scope (historical):** the v1 release gate. A fresh-pair-of-hands operator UAT covering Phase C steps 16/17/18 and Phase D steps 21/22/23/24. Read this only when running an ad-hoc edge-case check or auditing what got verified for v1. Step descriptions live in [phase-c.md](phase-c.md) + [phase-d.md](phase-d.md).
 
-**Why bundled:** per the autonomous-build operating mode (see [`feedback_autonomous_build_bundled_ui.md`](../../../.claude/projects/c--Users-abero-dev/memory/feedback_autonomous_build_bundled_ui.md)) steps 16, 17, 18, 21, 22, 23, 24 ran with `--reviewers code` (no runtime `--ui` reviewer). Their `Status:` notes each defer "visual UI verification pending bundled test pass". M2.5 is that pass — the v1 release gate before Phase E begins.
+**Why bundled:** per the autonomous-build operating mode (see [`feedback_autonomous_build_bundled_ui.md`](../../../.claude/projects/c--Users-x-dev/memory/feedback_autonomous_build_bundled_ui.md)) steps 16, 17, 18, 21, 22, 23, 24 ran with `--reviewers code` (no runtime `--ui` reviewer). Their `Status:` notes each defer "visual UI verification pending bundled test pass". M2.5 is that pass — the v1 release gate before Phase E begins.
 
 **Scope (v1):** steps 16, 17, 18, 21, 22, 23, 24. **Out of scope:** step 29 (E5) — not built yet; will be covered by a future bundled pass when Phase E lands.
 

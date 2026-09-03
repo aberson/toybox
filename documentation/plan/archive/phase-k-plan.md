@@ -612,7 +612,7 @@ Per [`plan-and-issue-flow.md`](../../../../.claude/rules/plan-and-issue-flow.md)
 **Prerequisites** (one-time per fresh checkout — do once before the commands below):
 
 ```powershell
-# From c:\Users\abero\dev\toybox\
+# From $env:USERPROFILE\dev\toybox\
 uv sync                          # backend deps
 cd frontend; npm install; cd ..  # frontend deps
 # Set the parent PIN (required by invariant 2 for LAN bind). The CLI for this was
@@ -622,7 +622,7 @@ cd frontend; npm install; cd ..  # frontend deps
 $env:TOYBOX_LAN_IP = "192.168.1.42"
 ```
 
-**Operator commands** (run from `c:\Users\abero\dev\toybox\` each session):
+**Operator commands** (run from `$env:USERPROFILE\dev\toybox\` each session):
 
 ```powershell
 uv run python -m toybox.db.migrate

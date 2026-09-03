@@ -14,7 +14,7 @@
 - pytest: 1200 passed (1179 baseline + 21 net new across the toy_ids fix and the toggle feature)
 - frontend tsc + vitest: clean, 256 vitest passing
 - `image_gen_mode` setting: `cartoon` (the path under test for #61's crash class)
-- LocalDumps registry key installed for python.exe → `C:\Users\abero\dev\toybox\logs\crashdumps`, DumpType=2 (full), DumpCount=10
+- LocalDumps registry key installed for python.exe → `$env:USERPROFILE\dev\toybox\logs\crashdumps`, DumpType=2 (full), DumpCount=10
 - VRAM logger running under agent task `b6yy6223z` → `logs/f55-vram.csv` (1-sec interval, same shape as F.5-4)
 - F.5-4 confirmed: capability gate green; cartoon mode produces 10/10 sprites per toy at ~15 KB avg; peak VRAM 4599 MiB on the same hardware
 
@@ -23,7 +23,7 @@
 **DONE.** Operator confirmed the registry key landed:
 
 ```
-DumpFolder   : C:\Users\abero\dev\toybox\logs\crashdumps
+DumpFolder   : $env:USERPROFILE\dev\toybox\logs\crashdumps
 DumpType     : 2
 DumpCount    : 10
 ```

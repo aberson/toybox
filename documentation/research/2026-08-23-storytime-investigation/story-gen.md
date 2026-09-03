@@ -1,6 +1,6 @@
 # toybox-storytime — Story generation + AI path investigation
 
-Investigated 2026-08-23 against toybox master (`d0b64ea`). All paths relative to `c:/Users/abero/dev/toybox/` unless absolute. Focus: what the request_story pipeline produces today, the exact Claude call path a storybook generator should reuse, existing kid-safety controls, entity-vs-activity, and long-form precedents.
+Investigated 2026-08-23 against toybox master (`d0b64ea`). All paths relative to `$env:USERPROFILE/dev/toybox/` unless absolute. Focus: what the request_story pipeline produces today, the exact Claude call path a storybook generator should reuse, existing kid-safety controls, entity-vs-activity, and long-form precedents.
 
 ---
 

@@ -3,7 +3,7 @@
 - **Date:** 2026-05-18
 - **Phase:** M (Periodic Table Professor + SEL content depth)
 - **Master at start of UAT:** `ad5c5f7` (M1-M13 autonomous block + M2b 118 element sprites + Pillow text overlay redesign)
-- **Operator:** abero
+- **Operator:** aberson
 - **Device:** iPad on LAN, Safari → `http://<TOYBOX_LAN_IP>:4000/parent` + `/child`
 - **Verdict:** ✅ **PASS** — 11 of 12 rows PASS (8 kid-walked, 6 bulk-attested per footnote); 1 row DEFERRED (#4 blocked by D2). Exceeds 10/12 quality bar. **3 defects filed** (D1, D2, D3) folded into Phase N. **1 feature request** (5-tab parent UX) seeded as Phase O.
 
@@ -49,7 +49,7 @@ Per `phase-m-plan.md` § M14: 4 Track 1 (Periodic Table) for Child B (4yo) + 8 T
 Operator elected to bulk-pass M10/M11/M12 rows after rows #5+#6 PASS, citing "hard to test at the moment, they seem fine though." Verdict breakdown is honest about how each criterion was reached:
 
 - **ᴬ = Agent-verified.** Criterion (a) sprite/card renders: all 6 template_ids exist in their expected intent buckets ([request_play.json](../../src/toybox/activities/templates/branching/request_play.json), [request_activity.json](../../src/toybox/activities/templates/branching/request_activity.json)); template-validation tests (Phase G/K infrastructure) cover schema compliance for every shipped template. Criterion (d) no engine bug: M13 smoke gate (commit `768ad1d`) exercises one sample per content category (perspective/conflict/repair) end-to-end — propose → walk → reward — with real DB + real validators + no mocks. Engine soundness is gated; per-row engine bugs would have failed CI.
-- **ᴼ = Operator-attested (not per-row kid-tested).** Criteria (b) kid engages and (c) kid does not reject: operator's bulk-judgment based on (i) row #5+#6 quality observed with Child A, (ii) authoring familiarity with M10-M12 templates during the autonomous block, and (iii) the M9/M10/M11/M12 shapes being content-variants of the same Track 2 SEL pattern. Per the workspace UAT-pushback rule ([memory](../../../../.claude/projects/c--Users-abero-dev-toybox/memory/feedback_uat_pushback_on_state_mismatch.md)), this distinction is surfaced explicitly rather than collapsed into a flat "PASS" so future readers can see what was kid-tested vs. operator-attested. Follow-up issues should be filed if real-kid sessions later surface engagement defects in any of #7-#12.
+- **ᴼ = Operator-attested (not per-row kid-tested).** Criteria (b) kid engages and (c) kid does not reject: operator's bulk-judgment based on (i) row #5+#6 quality observed with Child A, (ii) authoring familiarity with M10-M12 templates during the autonomous block, and (iii) the M9/M10/M11/M12 shapes being content-variants of the same Track 2 SEL pattern. Per the workspace UAT-pushback rule ([memory](../../../../.claude/projects/c--Users-x-dev-toybox/memory/feedback_uat_pushback_on_state_mismatch.md)), this distinction is surfaced explicitly rather than collapsed into a flat "PASS" so future readers can see what was kid-tested vs. operator-attested. Follow-up issues should be filed if real-kid sessions later surface engagement defects in any of #7-#12.
 
 ## Defects
 

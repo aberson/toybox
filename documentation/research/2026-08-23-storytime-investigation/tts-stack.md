@@ -1,6 +1,6 @@
 # toybox-storytime scoping — TTS + read-aloud stack investigation
 
-Investigated 2026-08-23 at master (post-Phase-Z, `d0b64ea`). All paths absolute under `c:/Users/abero/dev/toybox`.
+Investigated 2026-08-23 at master (post-Phase-Z, `d0b64ea`). All paths absolute under `$env:USERPROFILE/dev/toybox`.
 
 ## Module map
 

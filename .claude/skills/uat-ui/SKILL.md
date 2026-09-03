@@ -46,7 +46,7 @@ Get-NetTCPConnection -LocalPort 4000,8000 -State Listen -ErrorAction SilentlyCon
 
 ```powershell
 Get-NetTCPConnection -LocalPort 4000,8000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
-$env:TOYBOX_DB_PATH = "C:\Users\abero\dev\toybox\data\uat-<flow>.db"
+$env:TOYBOX_DB_PATH = "$env:USERPROFILE\dev\toybox\data\uat-<flow>.db"
 $env:TOYBOX_DISABLE_AUDIO = "1"
 Remove-Item "$env:TOYBOX_DB_PATH*" -Force -ErrorAction SilentlyContinue   # fresh DB → clean PinSetup
 uv run python -m toybox.db.migrate
@@ -56,7 +56,7 @@ Then start backend + vite as **background** processes (each needs the env vars s
 shell — PowerShell tool state doesn't persist between calls):
 
 - Backend: `$env:TOYBOX_DB_PATH=...; $env:TOYBOX_DISABLE_AUDIO="1"; uv run python -m toybox.main --host 127.0.0.1 --port 8000`
-- Vite: `Set-Location C:\Users\abero\dev\toybox\frontend; npm run dev`
+- Vite: `Set-Location $env:USERPROFILE\dev\toybox\frontend; npm run dev`
 
 Readiness probe before driving: poll `http://127.0.0.1:8000/api/auth/parent/status` (expect
 `{"pin_set":false,...}` on a fresh DB) and `http://localhost:4000/` (200). Note vite binds `::1`
@@ -67,7 +67,7 @@ script invokes it but no dep is listed — a latent gap; declaring it is the rec
 Install locally without touching manifests, pinned to match the cached browser:
 
 ```powershell
-Set-Location C:\Users\abero\dev\toybox\frontend
+Set-Location $env:USERPROFILE\dev\toybox\frontend
 npm install --no-save --no-package-lock "@playwright/test@1.60.0"
 ```
 
@@ -119,7 +119,7 @@ doc lands in `documentation/runs/<date>-<flow>-uat.md`, last line `VERDICT: PASS
 
 ```powershell
 Get-NetTCPConnection -LocalPort 4000,8000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
-Remove-Item C:\Users\abero\dev\toybox\data\uat-<flow>.db* -Force -ErrorAction SilentlyContinue
+Remove-Item $env:USERPROFILE\dev\toybox\data\uat-<flow>.db* -Force -ErrorAction SilentlyContinue
 ```
 
 ## Safety (toybox-specific, learned the hard way)

@@ -29,7 +29,7 @@ Prototype: pick one template (`request_play_soak_pirate_01`), generate two thumb
 - `src/toybox/activities/templates/branching/request_play.json` § fork `choices`
 - `src/toybox/image_gen/pipeline.py` § `generate_action`, `_build_prompt`, LCM 4-step
 - `documentation/master-plan.md` § Phase G; Phase U `batch_animate.py`
-- `C:\Users\abero\.claude\projects\c--Users-abero-dev-toybox\memory\project_phase_g_status_2026-05-09.md` (200→1360 template soak, `choices_json` stores rendered labels)
+- `$env:USERPROFILE\.claude\projects\c--Users-x-dev-toybox\memory\project_phase_g_status_2026-05-09.md` (200→1360 template soak, `choices_json` stores rendered labels)
 - `.claude/rules/frontend-ui.md` (single uvicorn worker, port 4000)
 
 ## Open questions

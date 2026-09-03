@@ -1,6 +1,6 @@
 # toybox-storytime scoping — image generation, storage, DB conventions
 
-Investigated 2026-08-23 against `c:/Users/abero/dev/toybox` (master, latest migration 0031).
+Investigated 2026-08-23 against `$env:USERPROFILE/dev/toybox` (master, latest migration 0031).
 
 ---
 
