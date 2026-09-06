@@ -33,6 +33,7 @@ uv run pytest                                              # Backend tests
 uv run ruff check .                                        # Lint
 uv run ruff format --check .                               # Format check
 uv run mypy src                                            # Type check
+powershell -ExecutionPolicy Bypass -File docs/tour/open-tour.ps1
 ```
 
 Frontend checks:

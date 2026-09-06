@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toybox Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap">
+<style>
+  :root {
+    --ground:   #171310;
+    --surface:  #201A15;
+    --surface2: #2A231C;
+    --ink:      #EFE7D9;
+    --ink-soft: #B3A896;
+    --ink-faint:#918675;
+    --gold:     #D9A945;
+    --gold-dim: #8F7434;
+    --ok:       #8CC79A;
+    --warn:     #DDB05A;
+    --block:    #E58B7D;
+    --rule:     #383028;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16.5px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 0 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold); text-decoration-color: var(--gold-dim); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  img { max-width: 100%; display: block; }
+
+  .stopnav {
+    position: sticky; top: 0; z-index: 5;
+    background: #12100D;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.55rem 1.2rem;
+    display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: baseline;
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em;
+  }
+  .stopnav .rt { color: var(--ink-faint); margin-left: auto; white-space: nowrap; }
+  .stopnav a { color: var(--ink-soft); text-decoration: none; }
+  .stopnav a:hover { color: var(--gold); }
+  .stopnav a b { color: var(--gold); font-weight: 600; margin-right: 0.25em; }
+
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.3rem; }
+
+  .masthead { padding: 3.2rem 0 2.2rem; }
+  .kicker {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold); margin: 0 0 1rem;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 650;
+    font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.04;
+    letter-spacing: -0.015em; margin: 0 0 1rem; text-wrap: balance;
+  }
+  .dek { font-size: 1.12rem; color: var(--ink-soft); max-width: 48ch; margin: 0 0 1.8rem; }
+  .dek strong { color: var(--ink); font-weight: 600; }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 0.85rem 2.2rem;
+    border-top: 2px solid var(--gold-dim); border-bottom: 1px solid var(--rule);
+    padding: 0.95rem 0; margin: 0;
+    font-family: var(--mono); font-size: 0.78rem;
+  }
+  .facts div { display: flex; flex-direction: column; gap: 0.15rem; }
+  .facts dt { color: var(--ink-faint); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .facts dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .stop { display: grid; grid-template-columns: 4.2rem 1fr; gap: 1.4rem; padding: 2.8rem 0 2.4rem; border-top: 1px solid var(--rule); }
+  .stop:first-of-type { border-top: none; }
+  /* Grid items default to min-width:auto; the pre-formatted .term block's
+     min-content width would otherwise blow the 1fr track out below ~880px. */
+  .stop > div { min-width: 0; }
+  .stop-rail { text-align: right; }
+  .stop-no { font-family: var(--display); font-weight: 650; font-size: 2.1rem; line-height: 1; color: var(--gold); }
+  .stop-min { font-family: var(--mono); font-size: 0.64rem; color: var(--ink-faint); letter-spacing: 0.08em; margin-top: 0.4rem; }
+  .stop h2 {
+    font-family: var(--display); font-weight: 650; font-size: 1.55rem;
+    line-height: 1.15; margin: 0 0 0.45rem; letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .pitch { color: var(--ink-soft); margin: 0 0 1.2rem; max-width: 62ch; }
+  .pitch strong { color: var(--ink); font-weight: 600; }
+  .pitch code { font-family: var(--mono); font-size: 0.85em; background: var(--surface2); border: 1px solid var(--rule); border-radius: 3px; padding: 0.08em 0.35em; }
+
+  .shot { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem; margin: 0 0 0.9rem; }
+  .shot img { border-radius: 3px; }
+  .shot figcaption { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-faint); padding: 0.5rem 0.2rem 0.1rem; }
+  .shot figcaption .chip { margin-right: 0.5em; }
+  /* Images are never upscaled, so a frame wider than its picture reads as an
+     unfinished box. These cap the frame at the asset's own rendered width. */
+  .shot.hug-lg { max-width: 41rem; }
+  .shot.hug-sm { max-width: 28rem; }
+
+  .elemrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.7rem; margin-bottom: 0.9rem; }
+  .elemrow .shot { margin: 0; padding: 0.4rem; }
+  .elemrow figcaption { font-size: 0.63rem; padding: 0.4rem 0.1rem 0; }
+
+  .chip {
+    display: inline-block; font-family: var(--mono); font-size: 0.63rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid currentColor; border-radius: 2px; padding: 0.12em 0.5em;
+  }
+  .chip.ok { color: var(--ok); } .chip.warn { color: var(--warn); } .chip.block { color: var(--block); }
+
+  .term {
+    background: #100D0A; border: 1px solid var(--rule); border-left: 3px solid var(--gold-dim);
+    border-radius: 4px; padding: 0.9rem 1.1rem; margin: 0 0 0.9rem;
+    font-family: var(--mono); font-size: 0.78rem; line-height: 1.55;
+    overflow-x: auto; color: var(--ink-soft); white-space: pre;
+  }
+  .term .cmd { color: var(--ink); font-weight: 600; }
+  .term .w { color: var(--warn); }
+  .term .p { color: var(--gold); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; margin: 0 0 0.9rem; }
+  th { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); text-align: left; padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+  td { padding: 0.42rem 0.9rem 0.42rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
+  th, td { overflow-wrap: anywhere; }
+  td:first-child { color: var(--ink); }
+
+  .tryit {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: baseline;
+    font-family: var(--mono); font-size: 0.78rem; margin: 0.2rem 0 0.5rem;
+  }
+  .tryit .lbl { color: var(--gold); font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  .tryit code { background: var(--surface2); border: 1px solid var(--rule); border-radius: 3px; padding: 0.18em 0.5em; overflow-wrap: anywhere; color: var(--ink); }
+  .links { font-size: 0.85rem; color: var(--ink-faint); }
+  .links a { margin-right: 1.1em; }
+
+  .setlists { margin-top: 3rem; border-top: 2px solid var(--gold-dim); padding-top: 1.6rem; }
+  .setlists h2 { font-family: var(--display); font-weight: 650; font-size: 1.4rem; margin: 0 0 0.3rem; }
+  .setlists .sub { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 1.1rem; }
+  .order { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0.05em; color: var(--ink); }
+  .order b { color: var(--gold); }
+
+  footer { margin-top: 3rem; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-faint); border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+  @media (max-width: 640px) {
+    .stop { grid-template-columns: 1fr; gap: 0.3rem; }
+    .stop-rail { text-align: left; display: flex; gap: 0.7rem; align-items: baseline; }
+  }
+</style>
+
+<nav class="stopnav" aria-label="Tour stops">
+  <a href="#s1"><b>1</b>what it is</a>
+  <a href="#s2"><b>2</b>the artwork</a>
+  <a href="#s3"><b>3</b>the hardware said no</a>
+  <a href="#s4"><b>4</b>shipped vs accepted</a>
+  <a href="#s5"><b>5</b>private, in public</a>
+  <span class="rt">&approx;7 min read</span>
+</nav>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">toybox &middot; a guided tour of a home AI that runs on one machine</p>
+  <h1>The computer in the house does all of it</h1>
+  <p class="dek">A home AI that listens in the room where children are playing, proposes a
+  short activity script to a parent, and &mdash; only after the parent taps Approve &mdash;
+  runs it on a tablet where an illustrated character reads the steps aloud.
+  <strong>The listening, the artwork, the voices and the database all run on one computer
+  at home.</strong> Five stops. Two of them are receipts, not claims.</p>
+  <dl class="facts">
+    <div><dt>activity templates</dt><dd>1,361</dd></div>
+    <div><dt>element cards</dt><dd>118 drawn, 14 in git</dd></div>
+    <div><dt>tests, recorded 2026-07-03</dt><dd>2,788 + 897</dd></div>
+    <div><dt>phases awaiting sign-off</dt><dd>10</dd></div>
+    <div><dt>stops</dt><dd>5</dd></div>
+    <div><dt>runtime</dt><dd>&approx;7 min</dd></div>
+  </dl>
+</header>
+
+<!-- STOP 1 -->
+<section class="stop" id="s1">
+  <div class="stop-rail"><div class="stop-no">1</div><div class="stop-min">1&frac12; min</div></div>
+  <div>
+    <h2>A home AI that has to ask permission first</h2>
+    <p class="pitch">One machine in the house does everything. A passive microphone feeds a
+    voice-activity detector and then a speech-to-text model; a curated list of trigger phrases
+    decides whether anything play-shaped was actually said. In the default listening mode a
+    match on that curated list is what escalates to a single Claude call &mdash; the mode slider
+    has five positions, from never calling out at all to calling on every utterance. The primary
+    generation path runs through a capability gate, so a missing or expired token, or a run of
+    network errors, degrades to a fully offline path instead of breaking. The result is a
+    <strong>suggestion on the parent's tab &mdash; nothing reaches the child's tablet until
+    the parent taps Approve</strong>. The child surface is a web app installed to the iPad's
+    home screen and locked to one app with Guided Access: no app store, no cloud account.
+    Two startup rules keep it honest: exactly one server worker (the SQLite database is
+    single-writer, and more than one silently corrupts it), and the default network binding is
+    loopback only &mdash; opening it to the house Wi-Fi refuses to start without a parent PIN
+    and exits with the code <code>lan_bind_requires_pin</code>.</p>
+    <figure class="shot">
+      <img src="@@KIOSK@@" alt="The child tablet screen: an illustrated detective character above a large white step card reading 'Climb up to the treehouse! Pull yourself up rung by rung in the room you&#39;re in.' with a blue Next button, over a generated bedroom backdrop">
+      <figcaption>the child screen at iPad size &mdash; the character and the backdrop were both generated on the home machine; the card, the label and the button are hand-written interface</figcaption>
+    </figure>
+    <p class="pitch">Claude authors the five-step script when it is reachable, and a complete
+    offline generator sits behind it: <strong>1,361 branching activity templates</strong> across
+    four intents &mdash; someone asking to play (328), asking for a story (285), asking for an
+    activity (498), or just announcing boredom (250) &mdash; counted from the four JSON files
+    that hold them. That is the path that runs when Claude is unreachable, and in the lowest
+    listening mode it is the only path. The database schema is 31 forward-only migrations
+    with no rollback path, which is the honest posture for a system with one user and no
+    backups: fail the migration, preserve the file, recover by hand.</p>
+  </div>
+</section>
+
+<!-- STOP 2 -->
+<section class="stop" id="s2">
+  <div class="stop-rail"><div class="stop-no">2</div><div class="stop-min">1 min</div></div>
+  <div>
+    <h2>Every picture on the screen was painted by the machine in the house</h2>
+    <p class="pitch">The artwork is generated locally by Stable Diffusion 1.5 with a four-step
+    LCM adapter at 512&times;512 &mdash; one card per element in the 118-element periodic-table
+    corpus, and one portrait per character in the persona library. Two details make this more
+    than "we used a diffusion model." First, <strong>each element's random seed is derived from
+    a hash of the element's id</strong>, so a re-render years from now is visually consistent
+    with the one committed here, and the prompt can be tuned without losing the style anchor.</p>
+    <div class="elemrow">
+      <figure class="shot"><img src="@@ELEM_H@@" alt="Hydrogen element card: a cartoon scientist character holding a glowing orb, with a crisp white panel reading 1 / H / Hydrogen">
+        <figcaption>h-1</figcaption></figure>
+      <figure class="shot"><img src="@@ELEM_C@@" alt="Carbon element card in the same illustrated style, with a crisp white panel reading 6 / C / Carbon">
+        <figcaption>c-6</figcaption></figure>
+      <figure class="shot"><img src="@@ELEM_FE@@" alt="Iron element card in the same illustrated style, with a crisp white panel reading 26 / Fe / Iron">
+        <figcaption>fe-26</figcaption></figure>
+      <figure class="shot"><img src="@@ELEM_AU@@" alt="Gold element card: the cartoon scientist holding two glowing golden orbs, with a crisp white panel reading 79 / Au / Gold in the lower left">
+        <figcaption>au-79</figcaption></figure>
+    </div>
+    <p class="pitch">Second: the crisp <code>79 / Au / Gold</code> panel in the corner of that
+    last card is <strong>not generated</strong>. The script's own comments record why. The
+    original plan asked the model to draw the label as part of the picture; at four steps and
+    512&times;512 it cannot render legible letterforms, and the card text "reliably came out as
+    mush" on a spot-check of that exact file. So the prompt now actively <em>suppresses</em>
+    text &mdash; <code>text, letters, numbers, writing, symbols, watermark</code> sit in the
+    negative prompt &mdash; and the symbol, atomic number and name are composited afterwards
+    with Pillow on a rounded panel. The model paints; the label is drawn on top.</p>
+    <figure class="shot hug-lg">
+      <img src="@@PERSONAS@@" alt="Four generated character portraits in a 2x2 grid: a young detective in a brown hat with a magnifying glass, a wizard in purple robes with a lit wand, a princess with pink hair and a gold crown, and a scientist with curly hair and glasses holding a flask">
+      <figcaption>the four characters in the persona library, each rendered at 512&times;512 by the same local pipeline &mdash; these replaced placeholder avatars on the day the repo went public</figcaption>
+    </figure>
+    <p class="pitch">Only <strong>14 of the 118 element cards are in the repository</strong> &mdash;
+    one per element family plus a few popular individuals, named one line at a time in
+    <code>.gitignore</code>. The other 104 are rendered on the machine and stay there.</p>
+  </div>
+</section>
+
+<!-- STOP 3 -->
+<section class="stop" id="s3">
+  <div class="stop-rail"><div class="stop-no">3</div><div class="stop-min">2 min</div></div>
+  <div>
+    <h2>The probe said yes. The hardware said no. Four days, seven committed documents.</h2>
+    <p class="pitch">This is the receipt stop. The image work had been paused: the build machine
+    has 8&nbsp;GB of video memory, below the 12&nbsp;GB the plan had assumed, so nothing was
+    allowed to proceed until a measurement ran on the actual box. Then four days happened, and
+    all of it is written down &mdash; seven run documents committed between 2026-05-06 and
+    2026-05-09. Four of them carry the spine of the story.</p>
+    <figure class="shot hug-sm">
+      <img src="@@VRAM_PROBE@@" alt="A pixel-art cat sprite, the literal output of the 2026-05-06 feasibility probe">
+      <figcaption><span class="chip ok">probe passed</span> the image the probe actually produced, committed next to its own write-up. Prompt: "pixel art, cute toy character running, 8-bit".</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="term"><span class="cmd">Faulting application name:</span> python.exe
+<span class="cmd">Faulting module name:</span>      c10.dll
+<span class="cmd">Exception code:</span>            <span class="w">0xc0000005</span>    (access violation)
+<span class="cmd">Fault offset:</span>             <span class="p">0x000000000007f804</span>   (IDENTICAL across all 3 crashes)</div>
+      <figcaption><span class="chip block">smoke gate failed</span> the crash signature quoted in the next day's run doc &mdash; the same fault offset three times in 36 minutes, which is what turns "flaky" into "deterministic"</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>Day</th><th>What the document says</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>2026-05-06</td><td>Feasibility probe on the real machine, rerun 5 of 5: peak video memory <b>6.11&nbsp;GB</b> against a 7.5&nbsp;GB threshold, <b>30.2&nbsp;s</b> per image against a 90&nbsp;s threshold. The commit that landed the cat is titled "docs(phase-f): 8 GB feasibility probe PASSED -- F1/F9/F10 unblocked".</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>2026-05-07</td><td>The same stack failed the smoke gate anyway. Python died three times at an identical fault offset inside about 36 minutes, <b>stranding 7 of the 10 sprites</b> &mdash; 3 finished, 1 died in flight, 6 never started. Production speed was 60&ndash;70&nbsp;s per sprite, about twice the probe's, which the document calls consistent with the speech model contending for the same card.</td><td><span class="chip block">fail</span></td></tr>
+        <tr><td>2026-05-08</td><td>Rather than chase the native crash, the <em>requirement</em> was relaxed: the operator decided that a legible action mattered more than photographic likeness. That single sentence allowed dropping the identity adapter entirely, swapping SDXL for SD 1.5, 1024&times;1024 down to 512&times;512, and 25 steps down to 4.</td><td><span class="chip warn">spec relaxed</span></td></tr>
+        <tr><td>2026-05-09</td><td>The redo soak ran <b>300 sprite jobs unattended</b>. Every threshold cleared: 300 of 300 done, 0 failed, nothing stuck queued or running, 0 native crash dumps, peak memory 4,645&nbsp;MiB against a 6,144&nbsp;MiB floor, and 300 files on disk matching 300 database rows.</td><td><span class="chip ok">soft-pass</span></td></tr>
+      </tbody>
+    </table>
+    <p class="pitch">That is the whole argument for this project in one week: a measurement
+    unblocked the work, the real hardware overruled the measurement, and
+    <strong>the fix was to need less</strong>. There is a coda, too. The same day's smoke run
+    found &mdash; only by looking at the actual tablet screen &mdash; that sprites never
+    appeared, because the code that saves a proposed activity had hardcoded its list of toy ids
+    to NULL. It predated the phase under test, and every activity row in the history carried the
+    same hole. The review of the fix then found the identical hardcoded NULL in a second place.</p>
+  </div>
+</section>
+
+<!-- STOP 4 -->
+<section class="stop" id="s4">
+  <div class="stop-rail"><div class="stop-no">4</div><div class="stop-min">1&frac12; min</div></div>
+  <div>
+    <h2>Shipped is not the same as accepted &mdash; and one PASS got taken back</h2>
+    <p class="pitch">Second receipt. <strong>Ten phase plans currently sit in a directory called
+    <code>documentation/plan/awaiting-uat/</code></strong> &mdash; code merged, operator
+    acceptance still open &mdash; and every tablet check across seven of them was collapsed into
+    a single bundle issue. That issue number no longer resolves: the repository was deleted and
+    recreated during the privacy scrub in stop 5, and the tracker restarted at #1. The backlog
+    lives in a folder named after the thing it is waiting for, which is not how most
+    repositories handle it.</p>
+    <p class="pitch">Before asking a person to sit down with the tablet, the visual rows of that
+    bundle were checked on a desktop against real screenshots and API read-backs. Nine passed on
+    the first look. One failed &mdash; and the failure is the interesting part.</p>
+    <table>
+      <thead><tr><th>Row checked on the desktop</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Five play sub-tabs render in order</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Sub-tab filtering narrows the queue</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Search returns template rows without crashing</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Catalog browse with theme chips</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Prominent call-to-action buttons, no stray control</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Settings dials match the API read-back</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Per-character colour gradient differs by character</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Character avatar renders above the card</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td>Step card is legible at 1024&times;768</td><td><span class="chip ok">pass</span></td></tr>
+        <tr><td><b>Scene backdrop renders behind the step card</b></td><td><span class="chip warn">fail &rarr; fixed same day</span></td></tr>
+      </tbody>
+    </table>
+    <p class="pitch">The backdrop showed a broken-image placeholder. Not a path bug &mdash; the
+    writer and the reader agreed on the directory. <strong>The scene library had simply never
+    been rendered.</strong> The folder did not exist and the request for the bedroom image
+    returned 404. And both of that phase's manual milestones had already been reported PASS,
+    with the umbrella issue closed. As the run document puts it, the second milestone
+    "could not have been true." Remediation the same day: render the library
+    (10 of 10 scenes, 0 failed, about 50 seconds through the four-step path), confirm 200 OK,
+    re-check the kiosk on a clean database. The document's closing verdict is
+    <strong>10 PASS / 0 FAIL after remediation</strong>. It then states plainly which rows a
+    desktop pass <em>cannot</em> settle &mdash; touch, Guided Access, readability at arm's length
+    &mdash; and leaves those for a human on the physical device.</p>
+    <p class="pitch">For the record: <strong>2,788 backend tests and 897 frontend tests</strong>
+    green on master &mdash; a figure recorded in the repo's own docs on 2026-07-03, not
+    a number re-run for this page. You can check it yourself:</p>
+    <div class="tryit"><span class="lbl">run the suite</span><code>uv run pytest</code></div>
+  </div>
+</section>
+
+<!-- STOP 5 -->
+<section class="stop" id="s5">
+  <div class="stop-rail"><div class="stop-no">5</div><div class="stop-min">1 min</div></div>
+  <div>
+    <h2>Family-private, in public &mdash; and what a clone actually gets you</h2>
+    <p class="pitch">The repository went public on 2026-06-30, after a scrub, and the write-up of
+    that day is more useful than the outcome. A seven-dimension audit over the working tree and
+    the full history found no live secrets but real personal information in documents, in
+    history, and in issues. The remediation pseudonymised the personal names, untracked a
+    committed runtime database, and closed a gitignore hole that had let one data directory
+    escape &mdash; then rewrote every commit. <strong>The catch, recorded in the same document: on GitHub the
+    rewrite plus a force-push was not enough.</strong> Old commits stayed reachable by their
+    hashes, and issue edit-history kept the pre-redaction text. The fix was to delete and
+    recreate the repository and push only the clean history. Verification was a fresh clone
+    grepping clean, old hashes returning 422, and an empty issue list.</p>
+    <p class="pitch">That is why <code>data/</code> is runtime state and gitignored, with a
+    deliberate four-step un-ignore written into the file: traverse into the directory chain,
+    re-ignore every runtime image sibling, re-ignore everything else under the elements folder,
+    then name the 14 permitted files one line at a time. The element cards you looked at in
+    stop 2 are the only images under <code>data/images/</code> that exist in the repository at
+    all. The same file separately un-ignores ten toy-action sprite templates under
+    <code>data/sprites/</code> &mdash; the CC0-or-operator-drawn composite art the sprite
+    pipeline in stop 3 falls back to.</p>
+    <p class="pitch">The rest of the clone is real: <strong>154 Python source files, 239 test
+    files, 31 forward-only migrations</strong>, the 1,361-template catalog, the 118-element
+    corpus, a 75-entry song manifest, MIT licence. Four commands from the project's own
+    instructions set it up and verify it on your machine:</p>
+    <div class="tryit"><span class="lbl">install</span><code>uv sync</code></div>
+    <div class="tryit"><span class="lbl">frontend</span><code>cd frontend; npm install; cd ..</code></div>
+    <div class="tryit"><span class="lbl">database</span><code>uv run python -m toybox.db.migrate</code></div>
+    <div class="tryit"><span class="lbl">verify</span><code>uv run python -m toybox.main --check</code></div>
+    <p class="links"><a href="https://github.com/aberson/toybox">github.com/aberson/toybox</a>
+    &mdash; every command above is copied from the project's own <code>CLAUDE.md</code>.</p>
+  </div>
+</section>
+
+<div class="setlists">
+  <h2>Three ways through</h2>
+  <p class="sub">same five stops &middot; lead with what lands for you</p>
+  <table>
+    <thead><tr><th>If you are&hellip;</th><th>Order</th><th>Why this lead</th></tr></thead>
+    <tbody>
+      <tr><td>Evaluating the engineering</td><td class="order"><b>3</b> &rarr; 4 &rarr; 1 &rarr; 2 &rarr; 5</td><td>the two receipt stops first; they are the part a README cannot fake</td></tr>
+      <tr><td>Here for the fun parts</td><td class="order"><b>2</b> &rarr; 1 &rarr; 3 &rarr; 5 &rarr; 4</td><td>the generated cards and characters are the most immediate thing on the page</td></tr>
+      <tr><td>Thinking of running it</td><td class="order"><b>1</b> &rarr; 5 &rarr; 2 &rarr; 3 &rarr; 4</td><td>what it does, then what a clone gets you and what it costs to stand up</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  Everything shown is a real artifact from the repository at commit 7c6e0d8: the tracked kiosk
+  screenshot, four of the fourteen tracked element cards, the persona grid, the feasibility
+  probe's own output image, and quotations from the committed run documents in
+  <code>documentation/runs/</code>. Test counts are the figures recorded in the repo on
+  2026-07-03, not re-run here. Ten phases are code-complete with operator acceptance still open.
+  Repo: <a href="https://github.com/aberson/toybox">github.com/aberson/toybox</a> &middot; MIT &middot;
+  assets captured 2026-09-05
+</footer>
+
+</div>
