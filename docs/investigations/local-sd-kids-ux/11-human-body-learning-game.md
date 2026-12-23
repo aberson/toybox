@@ -30,8 +30,8 @@ Failure modes: (1) anatomy illustrations that look clinical, gory, or uncanny �
 - `src/toybox/activities/templates/branching/request_activity.json` — `meet_element_*` templates (intro/fact/hook + `element_id` + `song` ending reward); the shape this game parallels.
 - `src/toybox/image_gen/pipeline.py` — `_build_prompt`, `DEFAULT_NEGATIVE_PROMPT`, cartoon-style 4-step LCM single-worker pipeline.
 - `src/toybox/image_gen/models.py` — `ACTION_PROMPTS`, `GenerationContext` (pre-render asset model).
-- `documentation/master-plan.md` — element cards / element-microgame = Phase M/N; rewards = Phase L; element-specific rewards = Phase Q.
-- `documentation/investigations/local-sd-kids-ux/plan.md`, `topics.md` — scope, kids (Child A 6, Child B 4).
+- `docs/plans/master_plan.md` — element cards / element-microgame = Phase M/N; rewards = Phase L; element-specific rewards = Phase Q.
+- `docs/completed/local-sd-kids-ux-investigation.md`, `topics.md` — scope, kids (Child A 6, Child B 4).
 
 ## Open questions
 - Which organ set and question difficulty is right per age — confirm against real kids, not assumed.
