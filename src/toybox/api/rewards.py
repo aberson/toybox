@@ -28,7 +28,7 @@ Mirrors the spine of :mod:`toybox.api.toys`:
 * ``DELETE /api/rewards/{id}`` (parent scope) — soft archive (sets
   ``archived = 1``; image file stays on disk).
 
-Image storage: per documentation/phase-l-plan.md §"Image storage path",
+Image storage: per docs/phase-l-plan.md §"Image storage path",
 rewards live at ``data/images/rewards/<id>.<ext>``. The L2 build extends
 :func:`toybox.storage.images.committed_dir`'s allow-list to include
 ``"rewards"``; one staging registry + one janitor sweep across all
@@ -103,7 +103,7 @@ router = APIRouter(prefix="/api/rewards", tags=["rewards"])
 # ---------------------------------------------------------------------
 
 
-# Caps per documentation/phase-l-plan.md §1 ("max 24 chars per tag,
+# Caps per docs/phase-l-plan.md §1 ("max 24 chars per tag,
 # max 10 tags per reward"). Anything over these raises ``ValueError``
 # which Pydantic surfaces as HTTP 422.
 _MAX_TAG_LENGTH: int = 24
@@ -113,7 +113,7 @@ _MAX_TAGS_PER_REWARD: int = 10
 def _normalise_tags(raw: list[str]) -> list[str]:
     """Canonicalise a tag list per the Phase L tag-normalisation spec.
 
-    Steps (per documentation/phase-l-plan.md §"Tag normalisation"):
+    Steps (per docs/phase-l-plan.md §"Tag normalisation"):
 
     1. Strip whitespace.
     2. Lowercase.
@@ -225,7 +225,7 @@ def get_rewards_db() -> Iterator[sqlite3.Connection]:
 class RewardResponse(BaseModel):
     """Wire shape for a reward row.
 
-    Mirrors documentation/phase-l-plan.md §8 exactly. ``id`` is the
+    Mirrors docs/phase-l-plan.md §8 exactly. ``id`` is the
     server-derived kebab-slug (invariant 8); ``image_path`` is the
     relative path under ``data/images/rewards/``; ``image_hash`` is the
     SHA-256 hex of the committed bytes; ``tags`` is the
@@ -378,7 +378,7 @@ class RewardUpdateRequest(BaseModel):
 class UploadResponse(BaseModel):
     """Wire shape for ``POST /api/rewards/upload`` success.
 
-    Field names match documentation/phase-l-plan.md §8 verbatim:
+    Field names match docs/phase-l-plan.md §8 verbatim:
     ``staging_key`` (NOT ``staging_id``), ``mime_type`` (NOT
     ``media_type``).
     """
@@ -757,7 +757,7 @@ def list_rewards(
 ) -> RewardListResponse:
     """Return non-archived rewards, ordered active-first by recency.
 
-    Sort per documentation/phase-l-plan.md §8: active-first, then by
+    Sort per docs/phase-l-plan.md §8: active-first, then by
     ``last_used_at DESC`` within the active partition. NULL
     ``last_used_at`` is treated as "never used" — sorted AFTER any
     used reward so freshly-uploaded items don't immediately dominate

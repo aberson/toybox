@@ -69,7 +69,7 @@ If no row appears within ~15 seconds:
 4. Click `○ muted` to flip back to `● listening`.
 5. Talk again — *"unmuted again"*. A new row SHOULD appear within ~5 seconds.
 
-This proves the pipeline mute gate at [audio/pipeline.py:_handle_chunk](src/toybox/audio/pipeline.py) consults `settings.mic_enabled` per-utterance.
+This proves the pipeline mute gate at [audio/pipeline.py:_handle_chunk](../../src/toybox/audio/pipeline.py) consults `settings.mic_enabled` per-utterance.
 
 ## Test 5 — clean shutdown
 

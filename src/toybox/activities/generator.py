@@ -36,7 +36,7 @@ Templates may include ``{slot}`` and ``{toy}`` placeholders.
   Phase A scaffolding (Phase C step 18 wires real toys / rooms /
   banned themes).
 * ``{toy}`` is replaced by the literal Phase A placeholder
-  ``"Mr. Unicorn"`` per ``documentation/plan.md`` issue #7 notes.
+  ``"Mr. Unicorn"`` per ``docs/plan.md`` issue #7 notes.
 
 The set of substituted slot values is collected in sorted order into
 ``Activity.metadata["slot_values"]`` as a ``tuple[str, ...]`` — this

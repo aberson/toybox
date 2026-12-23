@@ -1,0 +1,907 @@
+{
+  "project": "toybox",
+  "before_head": "71584a3fbc32ad3638a9fbe850cfe0f67083407c",
+  "files": [
+    {
+      "path": "documentation/master-plan.md",
+      "sha256": "39dee3753aa434756f89af8ffe48310cc6e98019b2d80cbc1a679fa0e8324058",
+      "bytes": 29338,
+      "destination": "docs/archived-plans/master-plan.md",
+      "destination_sha256": "39dee3753aa434756f89af8ffe48310cc6e98019b2d80cbc1a679fa0e8324058",
+      "immutable": true
+    },
+    {
+      "path": "documentation/operator/image-gen-runtime.md",
+      "sha256": "90db268e7274129a1a6377b894090db4f7c1ae66696c723cab574ddc4a52e320",
+      "bytes": 20494,
+      "destination": "docs/operator/image-gen-runtime.md",
+      "destination_sha256": "e5088c3b052ab549f417b18c04ea07d6399a7e864df2627b4563c001ab222766",
+      "immutable": false
+    },
+    {
+      "path": "documentation/operator/ipad-setup.md",
+      "sha256": "0537c748c642c606685b5142fe81c50d7c9e70968830b5da48eeec029c677bca",
+      "bytes": 7628,
+      "destination": "docs/operator/ipad-setup.md",
+      "destination_sha256": "4fa6d7ca4ea2f92995076f8d4a6470bcaeac706d41cad7081eecc58bb8deb3d9",
+      "immutable": false
+    },
+    {
+      "path": "documentation/operator/local-runtime.md",
+      "sha256": "97748f88d8cab3430d61eb141c31043be2f838f1664dff1dcb731e9132f41ba6",
+      "bytes": 23294,
+      "destination": "docs/operator/local-runtime.md",
+      "destination_sha256": "8bc79c0bb67acbe4e8cb9b6780b67aac39dbc6d473adadcd054b06baf79b6620",
+      "immutable": false
+    },
+    {
+      "path": "documentation/operator/recovery.md",
+      "sha256": "72409d6a416b58781c8aa8fcae9333f6f8a8a0bd2faeae23d1cecb04cf36cce3",
+      "bytes": 3579,
+      "destination": "docs/operator/recovery.md",
+      "destination_sha256": "72409d6a416b58781c8aa8fcae9333f6f8a8a0bd2faeae23d1cecb04cf36cce3",
+      "immutable": false
+    },
+    {
+      "path": "documentation/operator/storytime-spike2-audition-protocol.md",
+      "sha256": "b4975ae6df40c7e8eae88090886464791e823bf8219c223ed0ede4044c294878",
+      "bytes": 33140,
+      "destination": "docs/operator/storytime-spike2-audition-protocol.md",
+      "destination_sha256": "b4975ae6df40c7e8eae88090886464791e823bf8219c223ed0ede4044c294878",
+      "immutable": false
+    },
+    {
+      "path": "documentation/operator/storytime-spike2-run.md",
+      "sha256": "568890509cbc8e55b2c5c26ca565a7c964219af0d45616e53277c519d99d16ed",
+      "bytes": 76774,
+      "destination": "docs/operator/storytime-spike2-run.md",
+      "destination_sha256": "568890509cbc8e55b2c5c26ca565a7c964219af0d45616e53277c519d99d16ed",
+      "immutable": false
+    },
+    {
+      "path": "documentation/operator/voice-recording-session.md",
+      "sha256": "4f56a9eda8fadc3a8f58afce15c01a9e460d56641d6b2a7911dbc022f6ac50c3",
+      "bytes": 14673,
+      "destination": "docs/operator/voice-recording-session.md",
+      "destination_sha256": "4f56a9eda8fadc3a8f58afce15c01a9e460d56641d6b2a7911dbc022f6ac50c3",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/activity-loop.md",
+      "sha256": "232427a97e9dc38003a58e597c64801198ece9329a9c5de9febf09caa06f3c88",
+      "bytes": 12113,
+      "destination": "docs/plan/activity-loop.md",
+      "destination_sha256": "232427a97e9dc38003a58e597c64801198ece9329a9c5de9febf09caa06f3c88",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/api.md",
+      "sha256": "98641efe33741234d1d9f49e89450a117e164325b079cbbe9fc99bfd2729191b",
+      "bytes": 8501,
+      "destination": "docs/plan/api.md",
+      "destination_sha256": "98641efe33741234d1d9f49e89450a117e164325b079cbbe9fc99bfd2729191b",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/appendix.md",
+      "sha256": "432c8bd5f3cc925b29c9374acfbb00dd6d1737241b19c59d86035b8b6487ab01",
+      "bytes": 15847,
+      "destination": "docs/plan/appendix.md",
+      "destination_sha256": "ed0360c22f9b24d5eaf16870099afeb83888250395f7328cf88cc9bc655b2c05",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/architecture.md",
+      "sha256": "61e7123e15cf0413358929151209f67f01d703dc42304f8f44d98e84814bef75",
+      "bytes": 19279,
+      "destination": "docs/plan/architecture.md",
+      "destination_sha256": "402f5e6555c53f428f185a140825a88cbfd28a403047fcb48f518231205cd9b5",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/data-model.md",
+      "sha256": "d7ca9f9fd3fc43ac0079293c146672ee87f906491999e6338b7943e926f3f86d",
+      "bytes": 14832,
+      "destination": "docs/plan/data-model.md",
+      "destination_sha256": "d7ca9f9fd3fc43ac0079293c146672ee87f906491999e6338b7943e926f3f86d",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/how-to-run.md",
+      "sha256": "1400abf5f2d703e6699ae1f39ae64082a9fea6a2797eede523ae1b3f4e9592ac",
+      "bytes": 8621,
+      "destination": "docs/plan/how-to-run.md",
+      "destination_sha256": "84660c3dedfed4f044c967a52d6f263d1920c1922e39d9a667546152b0452b47",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/phase-e.md",
+      "sha256": "195e78d6b2bc5d814e25571fa569f77e30eb63815c5d70043040b0e543777002",
+      "bytes": 70095,
+      "destination": "docs/archived-plans/phase-e.md",
+      "destination_sha256": "195e78d6b2bc5d814e25571fa569f77e30eb63815c5d70043040b0e543777002",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/risks.md",
+      "sha256": "e99d1e5eae37abe7a404955b2c71f0561a47cc14cdd645d37df044b4a0c5c585",
+      "bytes": 3936,
+      "destination": "docs/plan/risks.md",
+      "destination_sha256": "e99d1e5eae37abe7a404955b2c71f0561a47cc14cdd645d37df044b4a0c5c585",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/runtime.md",
+      "sha256": "7c223fcdac93fd3ec30f40d440f27c7a54d653ee4a98155ac1575aef1a10a640",
+      "bytes": 9263,
+      "destination": "docs/plan/runtime.md",
+      "destination_sha256": "7c223fcdac93fd3ec30f40d440f27c7a54d653ee4a98155ac1575aef1a10a640",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-18-local-model-vs-claude-research.md",
+      "sha256": "f9d648b2b3daf7d0651f6dcd325e49a78f420e46c9ff02fd0bcf7d29d5fb7e70",
+      "bytes": 60707,
+      "destination": "docs/research/2026-08-18-local-model-vs-claude-research.md",
+      "destination_sha256": "d8645c8a8999b1e81fa5d175d4d71741ef9c5cbada09892ccefdbca6c768ff4b",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-06-phase-f-8gb-feasibility.md",
+      "sha256": "252aaaa14dc91d395f9a6ddb9c1b5c89a279e819165d894fe1409a1365146995",
+      "bytes": 17732,
+      "destination": "docs/runs/2026-05-06-phase-f-8gb-feasibility.md",
+      "destination_sha256": "252aaaa14dc91d395f9a6ddb9c1b5c89a279e819165d894fe1409a1365146995",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-07-toy-action-sprites-smoke.md",
+      "sha256": "b092f9682c69c6aad336609056d3438f50aff78322cbbec42e19fee978547b32",
+      "bytes": 12172,
+      "destination": "docs/runs/2026-05-07-toy-action-sprites-smoke.md",
+      "destination_sha256": "7d08eb7dd6fe9ae868303a1d59d4f3a15767df57c445f1c8eaec87316b107493",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-08-audio-pipeline-smoke.md",
+      "sha256": "e6a5de2f31539d584711432b27dd11ad47904b3a56e1b5f591fbd99d76336ec5",
+      "bytes": 4068,
+      "destination": "docs/runs/2026-05-08-audio-pipeline-smoke.md",
+      "destination_sha256": "e9d32ca8e74f4f7dbeae44178da18cbe1459e37a5532787df6da3b8e78ee1233",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-08-sprite-pipeline-alternatives.md",
+      "sha256": "f204a194a7ece41bf3b83d162ccfd66ae46645f7fc56938982d55ac6a3f8ec36",
+      "bytes": 16303,
+      "destination": "docs/runs/2026-05-08-sprite-pipeline-alternatives.md",
+      "destination_sha256": "6ba666b03039b5aa66e0c6be6627f354047c3c48860e829d5631e16dd4d98f8d",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-09-phase-ipad-kiosk-uat.md",
+      "sha256": "ad282596569d6c8fbc3c12854107caa89a44601ca7ca2a2631d87146fe47d340",
+      "bytes": 7398,
+      "destination": "docs/runs/2026-05-09-phase-ipad-kiosk-uat.md",
+      "destination_sha256": "d353289f0c40e42b7fb7fe64a420f4569e578c1f9f06660e084f3f521aff0da8",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-09-toy-action-sprites-cartoon-smoke.md",
+      "sha256": "3159b314dcdd455a1db5b4e9acc5baedbb866f6837e97bb59811d3c5a6dc331e",
+      "bytes": 17391,
+      "destination": "docs/runs/2026-05-09-toy-action-sprites-cartoon-smoke.md",
+      "destination_sha256": "45d7aa42f6107887b18ea7f771cdf18eb16d23d65c6dddb8c8a3e92aa3ae227b",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-09-toy-action-sprites-cartoon-soak.md",
+      "sha256": "bec2bf39c62efb398f363b377e3ab34abde67822933644311a5094abcb941f9c",
+      "bytes": 8852,
+      "destination": "docs/runs/2026-05-09-toy-action-sprites-cartoon-soak.md",
+      "destination_sha256": "bec2bf39c62efb398f363b377e3ab34abde67822933644311a5094abcb941f9c",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-10-phase-g-uat.md",
+      "sha256": "414257855d7e26b0ff8590b0b6b539d878af79df28c8040df544b1ace05a7271",
+      "bytes": 4368,
+      "destination": "docs/runs/2026-05-10-phase-g-uat.md",
+      "destination_sha256": "0dc4128c7d72b45589e386b1e36d1cc4fe0a0c4b1a6bd22b6a071530db268893",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-10-phase-h-uat.md",
+      "sha256": "e255862b31507c3752b6a1981131c97cc57ca8c670b2368aa5e89e20c2d8e326",
+      "bytes": 3752,
+      "destination": "docs/runs/2026-05-10-phase-h-uat.md",
+      "destination_sha256": "e255862b31507c3752b6a1981131c97cc57ca8c670b2368aa5e89e20c2d8e326",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-10-template-soak.md",
+      "sha256": "041af958db8b0c7711c93cf4778d68d4727301602eeee263c7263c1e987138ee",
+      "bytes": 18456,
+      "destination": "docs/runs/2026-05-10-template-soak.md",
+      "destination_sha256": "041af958db8b0c7711c93cf4778d68d4727301602eeee263c7263c1e987138ee",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-11-phase-i-uat.md",
+      "sha256": "56517d06ccea2bfe0bb66b5c723e41ac081abb56c12683923eeae8ed91fe219a",
+      "bytes": 4290,
+      "destination": "docs/runs/2026-05-11-phase-i-uat.md",
+      "destination_sha256": "56517d06ccea2bfe0bb66b5c723e41ac081abb56c12683923eeae8ed91fe219a",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-16-phase-k-uat.md",
+      "sha256": "36c5727647e78969f7f9f7a60a629a0c956473214127927ffe40201acd8ec29f",
+      "bytes": 7101,
+      "destination": "docs/runs/2026-05-16-phase-k-uat.md",
+      "destination_sha256": "36c5727647e78969f7f9f7a60a629a0c956473214127927ffe40201acd8ec29f",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-17-play-queue-j11-j12.md",
+      "sha256": "89daa105b52ae897fa2912b496e2fed1c475aba12fc853c7dbeefdbb59fe53a8",
+      "bytes": 2749,
+      "destination": "docs/runs/2026-05-17-play-queue-j11-j12.md",
+      "destination_sha256": "b49d2f0f07d776f130aa8620c53c663e1dc574e171b155a980812ce178a610cb",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-18-phase-m-uat.md",
+      "sha256": "5c73c5db54cc88e933b55468aef284a2e7925c04aaf640c2904b904bd5bf4e63",
+      "bytes": 11747,
+      "destination": "docs/runs/2026-05-18-phase-m-uat.md",
+      "destination_sha256": "a6b01fd1e855054d410aa2d0496ca81b8d4bfebcedd617e453ef6e9421f0c2e0",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-05-18-phase-n-uat.md",
+      "sha256": "0bba1fdccb84b365aac5e6ad290201f9cc42d799fad3d58063140f82adb2a5d6",
+      "bytes": 7395,
+      "destination": "docs/runs/2026-05-18-phase-n-uat.md",
+      "destination_sha256": "0bba1fdccb84b365aac5e6ad290201f9cc42d799fad3d58063140f82adb2a5d6",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-06-23-phase-y-uat.md",
+      "sha256": "d27f2b4935fc0aaed70b77f1c2f7ee11a015d35e74bbd3a31520e2636d6d090b",
+      "bytes": 4770,
+      "destination": "docs/runs/2026-06-23-phase-y-uat.md",
+      "destination_sha256": "6df9242ed7d1f1ff78b8ed6a4df6fb8f8c665012c94ca2c01707b3311af86d51",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-06-23-uat-backlog-triage.md",
+      "sha256": "e664e351a1ad48d5073831a5f0410f4d30f1f1b4d1969abd0c9fa6cf4c7cd322",
+      "bytes": 7535,
+      "destination": "docs/runs/2026-06-23-uat-backlog-triage.md",
+      "destination_sha256": "e664e351a1ad48d5073831a5f0410f4d30f1f1b4d1969abd0c9fa6cf4c7cd322",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-06-23-uat-ui-vision-pass.md",
+      "sha256": "47e8b7d80ef87c2d82d6060e8b6e6716774d1ed85dfc127b350043e9c9802248",
+      "bytes": 6953,
+      "destination": "docs/runs/2026-06-23-uat-ui-vision-pass.md",
+      "destination_sha256": "47e8b7d80ef87c2d82d6060e8b6e6716774d1ed85dfc127b350043e9c9802248",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-06-30-go-public.md",
+      "sha256": "c885e76c49f382d45385537a154d140d041a81f86e89a59979369e884607b4d2",
+      "bytes": 3646,
+      "destination": "docs/runs/2026-06-30-go-public.md",
+      "destination_sha256": "c885e76c49f382d45385537a154d140d041a81f86e89a59979369e884607b4d2",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-08-23-phase-z-m1-m2-desk.md",
+      "sha256": "9a369265347b99a35c5694896742cd9bc1fa20274fa638d73f58625775148aff",
+      "bytes": 3315,
+      "destination": "docs/runs/2026-08-23-phase-z-m1-m2-desk.md",
+      "destination_sha256": "9a369265347b99a35c5694896742cd9bc1fa20274fa638d73f58625775148aff",
+      "immutable": false
+    },
+    {
+      "path": "documentation/runs/2026-08-31-storytime-spike2-staging.md",
+      "sha256": "cbc86cf67f68f6f387fa4232708d606b40a86f5e650025942144c2d62c614a59",
+      "bytes": 10756,
+      "destination": "docs/runs/2026-08-31-storytime-spike2-staging.md",
+      "destination_sha256": "c0ce2922d6a2a8d6068d9d4b55d0436110a6ba6d753b1a569055cea3153436b9",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/backend-api.md",
+      "sha256": "5baf477e665d1c370ace309e13571bdd09678687fe13d2f85db5a5949341f462",
+      "bytes": 18625,
+      "destination": "docs/research/2026-08-23-storytime-investigation/backend-api.md",
+      "destination_sha256": "cc7fbf8fbfc7ae878ba86bed44b69e1e5671325c6ec582868419b1b7d127dde5",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/imagegen-storage.md",
+      "sha256": "afc08a15fa2ce912f796ae6422f9b936fe2c00329d5bb853585a76b295b0c898",
+      "bytes": 19331,
+      "destination": "docs/research/2026-08-23-storytime-investigation/imagegen-storage.md",
+      "destination_sha256": "afc08a15fa2ce912f796ae6422f9b936fe2c00329d5bb853585a76b295b0c898",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/kiosk-book.md",
+      "sha256": "6e66b03441ea1d04792db4b74ba8fd33d6cadfd4cbf57a7b2f141db5425ce7bb",
+      "bytes": 19432,
+      "destination": "docs/research/2026-08-23-storytime-investigation/kiosk-book.md",
+      "destination_sha256": "6e66b03441ea1d04792db4b74ba8fd33d6cadfd4cbf57a7b2f141db5425ce7bb",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/parent-app.md",
+      "sha256": "8a58bc2744a8ce6c0322cced82fa59b0ba73e5c7a14eb8aa296a6332ecd5a2ea",
+      "bytes": 21159,
+      "destination": "docs/research/2026-08-23-storytime-investigation/parent-app.md",
+      "destination_sha256": "8a58bc2744a8ce6c0322cced82fa59b0ba73e5c7a14eb8aa296a6332ecd5a2ea",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/README.md",
+      "sha256": "b280c28cd4ca6d625efd0d1510310f3733f42087915c88097ae633a1e52375a3",
+      "bytes": 1723,
+      "destination": "docs/research/2026-08-23-storytime-investigation/README.md",
+      "destination_sha256": "b280c28cd4ca6d625efd0d1510310f3733f42087915c88097ae633a1e52375a3",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/research-storybook-ux.md",
+      "sha256": "6ffd5e44829ad121d6fb338d488ceabbf5c99923851ebbf69ccb66e96acf8aaf",
+      "bytes": 23438,
+      "destination": "docs/research/2026-08-23-storytime-investigation/research-storybook-ux.md",
+      "destination_sha256": "6ffd5e44829ad121d6fb338d488ceabbf5c99923851ebbf69ccb66e96acf8aaf",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/research-voice-clone.md",
+      "sha256": "df3dabfd5e18728d7e3ebfc17728b379f2a8a0bf360719c6ae01961d0de14eac",
+      "bytes": 19375,
+      "destination": "docs/research/2026-08-23-storytime-investigation/research-voice-clone.md",
+      "destination_sha256": "df3dabfd5e18728d7e3ebfc17728b379f2a8a0bf360719c6ae01961d0de14eac",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/story-gen.md",
+      "sha256": "7287345a64b5ca9e300ede50f7971a5193dfdd75a6baee23bd6dc6e6165414b1",
+      "bytes": 22433,
+      "destination": "docs/research/2026-08-23-storytime-investigation/story-gen.md",
+      "destination_sha256": "7287345a64b5ca9e300ede50f7971a5193dfdd75a6baee23bd6dc6e6165414b1",
+      "immutable": false
+    },
+    {
+      "path": "documentation/research/2026-08-23-storytime-investigation/tts-stack.md",
+      "sha256": "754169b27676414a79a4307de91f82f597f1841806975a4f41a091744e243bd9",
+      "bytes": 16700,
+      "destination": "docs/research/2026-08-23-storytime-investigation/tts-stack.md",
+      "destination_sha256": "754169b27676414a79a4307de91f82f597f1841806975a4f41a091744e243bd9",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/archive/e3-backend-carveout-plan.md",
+      "sha256": "68e8b99ae69cebe7e9591062e09d0ad873a11063aaea025e53e9a695ac9120fd",
+      "bytes": 35711,
+      "destination": "docs/completed/e3-backend-carveout-plan.md",
+      "destination_sha256": "68e8b99ae69cebe7e9591062e09d0ad873a11063aaea025e53e9a695ac9120fd",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-a.md",
+      "sha256": "752cfe3d5395e468013a7788858ec57445f7c84f4d0fd6c2ed290e08ef121452",
+      "bytes": 17994,
+      "destination": "docs/completed/phase-a.md",
+      "destination_sha256": "752cfe3d5395e468013a7788858ec57445f7c84f4d0fd6c2ed290e08ef121452",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-b.md",
+      "sha256": "b7183c3bd2801e2aff9511867eab44fbfa2256478ca14c2ae541cab181e57510",
+      "bytes": 13899,
+      "destination": "docs/completed/phase-b.md",
+      "destination_sha256": "b7183c3bd2801e2aff9511867eab44fbfa2256478ca14c2ae541cab181e57510",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-c.md",
+      "sha256": "fac277bcb388dd8c71eb9ec5c5b734fa9c409e6fb74b8dd0976c316cb1a76f59",
+      "bytes": 14805,
+      "destination": "docs/completed/phase-c.md",
+      "destination_sha256": "fac277bcb388dd8c71eb9ec5c5b734fa9c409e6fb74b8dd0976c316cb1a76f59",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-d-uat-m2.5.md",
+      "sha256": "068623c5ece3d82e260c57a946e8c20cdf239af2cce9ff3d5c7e6aac59352483",
+      "bytes": 27482,
+      "destination": "docs/archived-plans/phase-d-uat-m2.5.md",
+      "destination_sha256": "068623c5ece3d82e260c57a946e8c20cdf239af2cce9ff3d5c7e6aac59352483",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-d.md",
+      "sha256": "edcab29a49cb9850f13abc3550c36ec5f4d9ec33a961a02be4d77c469eab9b9e",
+      "bytes": 15968,
+      "destination": "docs/completed/phase-d.md",
+      "destination_sha256": "edcab29a49cb9850f13abc3550c36ec5f4d9ec33a961a02be4d77c469eab9b9e",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-f-5-sprite-cartoon-redo.md",
+      "sha256": "18559156def90a16d3740726c5fd4911fab25ff030d4e82194f2001c7c290bd0",
+      "bytes": 84157,
+      "destination": "docs/completed/phase-f-5-sprite-cartoon-redo.md",
+      "destination_sha256": "18559156def90a16d3740726c5fd4911fab25ff030d4e82194f2001c7c290bd0",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-f-toy-action-sprites.md",
+      "sha256": "286ec569ccfc8f52e1df7dbd2144fbe0397dbefaf3449b5def6d4f90d0028f1d",
+      "bytes": 82039,
+      "destination": "docs/archived-plans/phase-f-toy-action-sprites.md",
+      "destination_sha256": "286ec569ccfc8f52e1df7dbd2144fbe0397dbefaf3449b5def6d4f90d0028f1d",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-g-branching-gameplay.md",
+      "sha256": "a59c5b00043dfc3d0603c3f0c5983bc11c45a432a2a3691f20ff4ead4e605573",
+      "bytes": 58929,
+      "destination": "docs/completed/phase-g-branching-gameplay.md",
+      "destination_sha256": "a59c5b00043dfc3d0603c3f0c5983bc11c45a432a2a3691f20ff4ead4e605573",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-h-parent-ux-revamp.md",
+      "sha256": "5dabdc4167729984e4adc46c402e665dacf045e33479f8abe20d64ffa03befb9",
+      "bytes": 56136,
+      "destination": "docs/completed/phase-h-parent-ux-revamp.md",
+      "destination_sha256": "5dabdc4167729984e4adc46c402e665dacf045e33479f8abe20d64ffa03befb9",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-i-transcript-retention.md",
+      "sha256": "b8b1aaf5a6c4230210798a1cfbe34c1a8cabd5c7eb8af5803f2e4e6a22ac2ac6",
+      "bytes": 78826,
+      "destination": "docs/completed/phase-i-transcript-retention.md",
+      "destination_sha256": "b8b1aaf5a6c4230210798a1cfbe34c1a8cabd5c7eb8af5803f2e4e6a22ac2ac6",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-ipad-kiosk.md",
+      "sha256": "7a4ad363ff3769a3f83dff2dff4790ed35a96d89a7676c53d8c986be7e52f711",
+      "bytes": 36950,
+      "destination": "docs/completed/phase-ipad-kiosk.md",
+      "destination_sha256": "7a4ad363ff3769a3f83dff2dff4790ed35a96d89a7676c53d8c986be7e52f711",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-k-plan.md",
+      "sha256": "de74d7e1adbad21c70efa8be553eccf4c05347b31480c412827e112191ab98c2",
+      "bytes": 95561,
+      "destination": "docs/completed/phase-k-plan.md",
+      "destination_sha256": "de74d7e1adbad21c70efa8be553eccf4c05347b31480c412827e112191ab98c2",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-l-plan.md",
+      "sha256": "ff9c6c6f97b9167b98b2af9ed4d85320fe62d56d59fd595194ee8706b462e8b4",
+      "bytes": 66470,
+      "destination": "docs/completed/phase-l-plan.md",
+      "destination_sha256": "ff9c6c6f97b9167b98b2af9ed4d85320fe62d56d59fd595194ee8706b462e8b4",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-m-plan.md",
+      "sha256": "4c9d95fa5d0d52dbac9caa66c93a8cc73d888629d0f1f5fd70e1126f33bdddd2",
+      "bytes": 90697,
+      "destination": "docs/completed/phase-m-plan.md",
+      "destination_sha256": "4c9d95fa5d0d52dbac9caa66c93a8cc73d888629d0f1f5fd70e1126f33bdddd2",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-n-plan.md",
+      "sha256": "babd01178acc5612e121cf828d00e90fea3dfe5113c8cbc0478186a4f0f0f730",
+      "bytes": 40773,
+      "destination": "docs/completed/phase-n-plan.md",
+      "destination_sha256": "babd01178acc5612e121cf828d00e90fea3dfe5113c8cbc0478186a4f0f0f730",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-u-plan.md",
+      "sha256": "40a65d78f4bbcf65577cf0f14b2fd20dba93b9f5d5db88232a08b9882a4b0c64",
+      "bytes": 26011,
+      "destination": "docs/archived-plans/phase-u-plan.md",
+      "destination_sha256": "40a65d78f4bbcf65577cf0f14b2fd20dba93b9f5d5db88232a08b9882a4b0c64",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/phase-y-scene-backdrops-plan.md",
+      "sha256": "d7cca53941c336a87369df7e21aa8d94b51824f60a63d8439ad4dafc1a7c17f9",
+      "bytes": 25198,
+      "destination": "docs/archived-plans/phase-y-scene-backdrops-plan.md",
+      "destination_sha256": "d7cca53941c336a87369df7e21aa8d94b51824f60a63d8439ad4dafc1a7c17f9",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/plan-pre-refactor-2026-05-07.md",
+      "sha256": "dd76db8d829e9ca029169879cddf62711868027b9908feed56878fe121fc4d89",
+      "bytes": 185124,
+      "destination": "docs/archived-plans/plan-pre-refactor-2026-05-07.md",
+      "destination_sha256": "dd76db8d829e9ca029169879cddf62711868027b9908feed56878fe121fc4d89",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/play-queue-plan.md",
+      "sha256": "ba8e71d4acf6a7c2b55b397787299155e7dd67fa74118ed595e4a6d38136a467",
+      "bytes": 63075,
+      "destination": "docs/completed/play-queue-plan.md",
+      "destination_sha256": "ba8e71d4acf6a7c2b55b397787299155e7dd67fa74118ed595e4a6d38136a467",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/archive/README.md",
+      "sha256": "04bcb034e4e35712349ea80edc0925a941abd23a568c418c68a1d7697abafe9b",
+      "bytes": 4163,
+      "destination": "docs/plan/archive/README.md",
+      "destination_sha256": "7db4aedc8c4dfdb8435c208dd95bf6874083c8946a5887c4a420a818a9f31565",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/archive/sonnet-window-revisit-findings.md",
+      "sha256": "9df116bd3470b1ce3e2b8aff41b1c25c533399f67152b061428f74cc0c71d502",
+      "bytes": 36321,
+      "destination": "docs/plan/archive/sonnet-window-revisit-findings.md",
+      "destination_sha256": "59391594e36fcead7e412b2015f398505f0b5a7ab9f77369c0f77f5b6cfee4fa",
+      "immutable": false
+    },
+    {
+      "path": "documentation/plan/archive/sonnet-window-revisit-plan.md",
+      "sha256": "b91db1d99d10db081623f252a7cd7e0132671933e514e889d3f4a9d67b7dea60",
+      "bytes": 13215,
+      "destination": "docs/completed/sonnet-window-revisit-plan.md",
+      "destination_sha256": "b91db1d99d10db081623f252a7cd7e0132671933e514e889d3f4a9d67b7dea60",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-o-plan.md",
+      "sha256": "4a8d9f197040cb85a757c93f22f35cdee1264c227293d317594358500a3f4638",
+      "bytes": 28840,
+      "destination": "docs/archived-plans/phase-o-plan.md",
+      "destination_sha256": "4a8d9f197040cb85a757c93f22f35cdee1264c227293d317594358500a3f4638",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-p-plan.md",
+      "sha256": "21b7b56f269510a712ba20b10d8478feaf109413d4ad7259246542a8ab6927e9",
+      "bytes": 69727,
+      "destination": "docs/archived-plans/phase-p-plan.md",
+      "destination_sha256": "21b7b56f269510a712ba20b10d8478feaf109413d4ad7259246542a8ab6927e9",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-q-plan.md",
+      "sha256": "c7236c610678f90db4c35eabf3e46e425569efa882af54c612379d4565e57951",
+      "bytes": 39324,
+      "destination": "docs/archived-plans/phase-q-plan.md",
+      "destination_sha256": "c7236c610678f90db4c35eabf3e46e425569efa882af54c612379d4565e57951",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-r-plan.md",
+      "sha256": "7f2e05a22674084d27e0624f96ced780a5183256b7a03efb4dae70d076fb0f7c",
+      "bytes": 26558,
+      "destination": "docs/archived-plans/phase-r-plan.md",
+      "destination_sha256": "7f2e05a22674084d27e0624f96ced780a5183256b7a03efb4dae70d076fb0f7c",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-s-plan.md",
+      "sha256": "08181671a2716e03cc76812a458c386121004a29cdf8880e9a367f55937665ae",
+      "bytes": 21731,
+      "destination": "docs/archived-plans/phase-s-plan.md",
+      "destination_sha256": "08181671a2716e03cc76812a458c386121004a29cdf8880e9a367f55937665ae",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-t-plan.md",
+      "sha256": "7fcd8b4a12ba73e20cbdb8a423281232cc6b6c7bfcb082c01a09434db128f52b",
+      "bytes": 22795,
+      "destination": "docs/archived-plans/phase-t-plan.md",
+      "destination_sha256": "7fcd8b4a12ba73e20cbdb8a423281232cc6b6c7bfcb082c01a09434db128f52b",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-v-plan.md",
+      "sha256": "161529deec40a510f5315e181562104102c2d3e84fd348a9b790c8e5e895cd38",
+      "bytes": 15684,
+      "destination": "docs/archived-plans/phase-v-plan.md",
+      "destination_sha256": "161529deec40a510f5315e181562104102c2d3e84fd348a9b790c8e5e895cd38",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-w-plan.md",
+      "sha256": "daae56949f6fe0515e535e0b1688ab57d20e95707a78ccc4eade26a99981bfe1",
+      "bytes": 34486,
+      "destination": "docs/archived-plans/phase-w-plan.md",
+      "destination_sha256": "daae56949f6fe0515e535e0b1688ab57d20e95707a78ccc4eade26a99981bfe1",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-x-room-import-plan.md",
+      "sha256": "ee65896d6015d078478484bf8b72c3dc5b7a9e30a09513576fe757db4a929a9a",
+      "bytes": 34018,
+      "destination": "docs/archived-plans/phase-x-room-import-plan.md",
+      "destination_sha256": "ee65896d6015d078478484bf8b72c3dc5b7a9e30a09513576fe757db4a929a9a",
+      "immutable": true
+    },
+    {
+      "path": "documentation/plan/awaiting-uat/phase-z-persona-voices-plan.md",
+      "sha256": "5306ce9260eabb82e0a7a77e0e8dcf8282c9b87d093ba65573d062f521fcb4d7",
+      "bytes": 37636,
+      "destination": "docs/archived-plans/phase-z-persona-voices-plan.md",
+      "destination_sha256": "5306ce9260eabb82e0a7a77e0e8dcf8282c9b87d093ba65573d062f521fcb4d7",
+      "immutable": true
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/01-toy-character-identity-consistency.md",
+      "sha256": "874d0d7d9c3165d5822cbabf5d61a49b1762119a7f2bbd697852c98bca69d449",
+      "bytes": 4956,
+      "destination": "docs/investigations/local-sd-kids-ux/01-toy-character-identity-consistency.md",
+      "destination_sha256": "7fcb49dc74c6820d57a2f3370fe5c8f9a5485371864de0fbe59aa505be0c498b",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/02-kiosk-style-cohesion.md",
+      "sha256": "a1196472bbd3f95c8b731b0bc0c6efdaa3bac9aa0c28fec8765d6de982ded871",
+      "bytes": 4822,
+      "destination": "docs/investigations/local-sd-kids-ux/02-kiosk-style-cohesion.md",
+      "destination_sha256": "bcd3b71df8fe8a3085615a6f36a0dfeca169e80c1674ced44f2878649d6d52f1",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/03-activity-scene-backgrounds.md",
+      "sha256": "706a21a4347ce4dbfb16466bad86209deb9002aa3ebae2e53eaf4c7a5a19d5fe",
+      "bytes": 4959,
+      "destination": "docs/investigations/local-sd-kids-ux/03-activity-scene-backgrounds.md",
+      "destination_sha256": "d04a57b8950609d973486db322d026bf8edffef22a1fad0f3936be881813a378",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/04-content-safety-guardrails-primer.md",
+      "sha256": "40e0a7405c1ae0b56229fa3b0de855aeaabed876217970203bc3854b1120dc61",
+      "bytes": 5172,
+      "destination": "docs/investigations/local-sd-kids-ux/04-content-safety-guardrails-primer.md",
+      "destination_sha256": "a510e2d838e2cdac36808363549feacdf8d30dccec497fe90601dea00aa4c1c8",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/05-coloring-page-line-art-mode.md",
+      "sha256": "4e4c2db331276d7d0cd91a49f247c96d5db7df8029bdf6d391623c1022054ac1",
+      "bytes": 4357,
+      "destination": "docs/investigations/local-sd-kids-ux/05-coloring-page-line-art-mode.md",
+      "destination_sha256": "95070f43e1b5a00ccfdc18377f19cbb6507c14304ebefdc91f329d0be1bbc8c8",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/06-illustrated-adventure-mode.md",
+      "sha256": "67b310796640cd96e0dd74e407a11a75d66f6c7aa74eba3f1e89dc81e3835ce5",
+      "bytes": 5238,
+      "destination": "docs/investigations/local-sd-kids-ux/06-illustrated-adventure-mode.md",
+      "destination_sha256": "90c0221678fa0fd76da4455ac985749594d1c3f6f9a6379cfc6ea954154d4324",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/07-visual-interest-text-step-cards.md",
+      "sha256": "e6792fc9d742409f9568c984241d26a606a82ac3d47a9c7aff1fcd2cd37c5c82",
+      "bytes": 4689,
+      "destination": "docs/investigations/local-sd-kids-ux/07-visual-interest-text-step-cards.md",
+      "destination_sha256": "daf6696f9e5895fbf6fcb6337cc0f8957213afd48242a3563cfdeae5b7853c3a",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/08-personalized-storybook-illustrations.md",
+      "sha256": "4013c6b59957199624d47e1e2be35852680d0f78f9c276d3d19d8ac30c115b83",
+      "bytes": 4681,
+      "destination": "docs/investigations/local-sd-kids-ux/08-personalized-storybook-illustrations.md",
+      "destination_sha256": "91253400819433684719defb1ccf416cefcecb0147a5f21d115e10f06ff47550",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/09-elements-game-redesign.md",
+      "sha256": "f13b83237ffd22d13edb769d3b046bb613e54d0a4228d4ad89904a7c7fd5ff8a",
+      "bytes": 4654,
+      "destination": "docs/investigations/local-sd-kids-ux/09-elements-game-redesign.md",
+      "destination_sha256": "3d749df1bb52eb00cc8501670926f047002d9649990a0e513708692ef5299f99",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/10-tap-grid-qa-reward-pattern.md",
+      "sha256": "8e5fe32030304e5b30351b7d369691834197e82fd8d5d8496c9ca2b914b2d674",
+      "bytes": 4281,
+      "destination": "docs/investigations/local-sd-kids-ux/10-tap-grid-qa-reward-pattern.md",
+      "destination_sha256": "74c936fb92dfaf214a7c7687b5d17f2942f7cecb10fadf8f39d1e5abbaeacf58",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/11-human-body-learning-game.md",
+      "sha256": "6047278f515cbf06a416dfe9423f00052e66242ea956a9c792fa270661e1cfc4",
+      "bytes": 5208,
+      "destination": "docs/investigations/local-sd-kids-ux/11-human-body-learning-game.md",
+      "destination_sha256": "888d2ff0338820381bbcef6e204fed3295b73af7ac2145ac4d2c1b2ef5ee39b6",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/12-per-child-personalization.md",
+      "sha256": "68cdcf16153150fcf2af8c481dc74aa4566eea0ba34f4755f78b1fee6b49dc51",
+      "bytes": 4604,
+      "destination": "docs/investigations/local-sd-kids-ux/12-per-child-personalization.md",
+      "destination_sha256": "0fa47606cf6dc84178918f6a4b601b53969b587afc63419d78ad4703bf259021",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/13-local-sd-animation-from-stills.md",
+      "sha256": "27dcf3eecc8d51086f4b572dd5d75fa0d0271ed8bf7a6515b5a5bb0f000c4139",
+      "bytes": 4969,
+      "destination": "docs/investigations/local-sd-kids-ux/13-local-sd-animation-from-stills.md",
+      "destination_sha256": "deb505b93245065fe06fb44bed391dc797204ea1f752180f74f0be38847c2062",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/14-image-based-choice-buttons.md",
+      "sha256": "5f3bfdb07ada7f6b7d0d9e2c9b68d27bafee65cc1f16bccbade38c51cf0eee1a",
+      "bytes": 4441,
+      "destination": "docs/investigations/local-sd-kids-ux/14-image-based-choice-buttons.md",
+      "destination_sha256": "3714ee2d6f01f9f0087612c1cf5922ef074cf0f06533056079c8490a5f1fcb87",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/15-vocabulary-concept-illustration.md",
+      "sha256": "f883788cb150806adebd7ab70d526b531b9b7479d686c06ac636d18d02f1cc2a",
+      "bytes": 4637,
+      "destination": "docs/investigations/local-sd-kids-ux/15-vocabulary-concept-illustration.md",
+      "destination_sha256": "f4e8c33a515efbe008b1b9c5fe6f0bee9975df82e2de4f2e2e6685d2635e90dd",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/16-persona-avatar-variety.md",
+      "sha256": "1eec9b1d9b17bc671860b892b7d9bd9c211c4d67cdb1df9dd7b94b110cb043d2",
+      "bytes": 5173,
+      "destination": "docs/investigations/local-sd-kids-ux/16-persona-avatar-variety.md",
+      "destination_sha256": "1eec9b1d9b17bc671860b892b7d9bd9c211c4d67cdb1df9dd7b94b110cb043d2",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/17-visual-schedules-step-thumbnails.md",
+      "sha256": "06f904d263e7aa412e70a79f89ab031720bdeff8546c29802663250565230b96",
+      "bytes": 4515,
+      "destination": "docs/investigations/local-sd-kids-ux/17-visual-schedules-step-thumbnails.md",
+      "destination_sha256": "72e284855307fe7bf26503b7a2a8af30eae6587ce947b696fec5f51d57228b16",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/plan.md",
+      "sha256": "2a0fde504477fe4397b0a4d6c0229e45262c97e1a3b84dbbab5f7b7624a293f8",
+      "bytes": 8486,
+      "destination": "docs/completed/local-sd-kids-ux-investigation.md",
+      "destination_sha256": "2a0fde504477fe4397b0a4d6c0229e45262c97e1a3b84dbbab5f7b7624a293f8",
+      "immutable": true
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/README.md",
+      "sha256": "6ed1ed59c8d47804839f4a429117ea9bea2319de6ebcd86222b1f7b71cbeb823",
+      "bytes": 6701,
+      "destination": "docs/investigations/local-sd-kids-ux/README.md",
+      "destination_sha256": "0f1f0ad0d22b7043adaeb3eb7a3749ec3d566c5adea5ae0d5ab11cc5acb3a7c4",
+      "immutable": false
+    },
+    {
+      "path": "documentation/investigations/local-sd-kids-ux/topics.md",
+      "sha256": "d64febba331718161865bddd8aeb2df319fb587886f6cb0e54a8a722e17b92a3",
+      "bytes": 2201,
+      "destination": "docs/investigations/local-sd-kids-ux/topics.md",
+      "destination_sha256": "d64febba331718161865bddd8aeb2df319fb587886f6cb0e54a8a722e17b92a3",
+      "immutable": false
+    }
+  ],
+  "reference_updates": [
+    ".claude/skills/uat-ui/SKILL.md",
+    ".claude/skills/uat-ui/evals/evals.json",
+    ".claude/skills/uat-ui/evals/test_scenarios.json",
+    "CLAUDE.md",
+    "README.md",
+    "docs/investigations/local-sd-kids-ux/01-toy-character-identity-consistency.md",
+    "docs/investigations/local-sd-kids-ux/02-kiosk-style-cohesion.md",
+    "docs/investigations/local-sd-kids-ux/03-activity-scene-backgrounds.md",
+    "docs/investigations/local-sd-kids-ux/04-content-safety-guardrails-primer.md",
+    "docs/investigations/local-sd-kids-ux/05-coloring-page-line-art-mode.md",
+    "docs/investigations/local-sd-kids-ux/06-illustrated-adventure-mode.md",
+    "docs/investigations/local-sd-kids-ux/07-visual-interest-text-step-cards.md",
+    "docs/investigations/local-sd-kids-ux/08-personalized-storybook-illustrations.md",
+    "docs/investigations/local-sd-kids-ux/09-elements-game-redesign.md",
+    "docs/investigations/local-sd-kids-ux/10-tap-grid-qa-reward-pattern.md",
+    "docs/investigations/local-sd-kids-ux/11-human-body-learning-game.md",
+    "docs/investigations/local-sd-kids-ux/12-per-child-personalization.md",
+    "docs/investigations/local-sd-kids-ux/13-local-sd-animation-from-stills.md",
+    "docs/investigations/local-sd-kids-ux/14-image-based-choice-buttons.md",
+    "docs/investigations/local-sd-kids-ux/15-vocabulary-concept-illustration.md",
+    "docs/investigations/local-sd-kids-ux/17-visual-schedules-step-thumbnails.md",
+    "docs/investigations/local-sd-kids-ux/README.md",
+    "docs/operator/image-gen-runtime.md",
+    "docs/operator/ipad-setup.md",
+    "docs/operator/local-runtime.md",
+    "docs/plan/appendix.md",
+    "docs/plan/architecture.md",
+    "docs/plan/archive/README.md",
+    "docs/plan/archive/sonnet-window-revisit-findings.md",
+    "docs/plan/how-to-run.md",
+    "docs/research/2026-08-18-local-model-vs-claude-research.md",
+    "docs/research/2026-08-23-storytime-investigation/backend-api.md",
+    "docs/runs/2026-05-07-toy-action-sprites-smoke.md",
+    "docs/runs/2026-05-09-phase-ipad-kiosk-uat.md",
+    "docs/runs/2026-05-09-toy-action-sprites-cartoon-smoke.md",
+    "docs/runs/2026-05-10-phase-g-uat.md",
+    "docs/runs/2026-05-18-phase-m-uat.md",
+    "docs/runs/2026-06-23-phase-y-uat.md",
+    "docs/runs/2026-08-31-storytime-spike2-staging.md",
+    "docs/tour/build-tour.ps1",
+    "docs/tour/tour.html",
+    "docs/tour/tour.template.html",
+    "frontend/src/child/components/ElementCard.tsx",
+    "frontend/src/parent/components/categorize.test.ts",
+    "frontend/src/parent/components/categorize.ts",
+    "frontend/src/shared/feature_flags.ts",
+    "scripts/archive/README.md",
+    "scripts/archive/image_gen_setup.py",
+    "scripts/generate_element_microgames.py",
+    "scripts/generate_element_sprites.py",
+    "scripts/generate_persona_avatars.py",
+    "scripts/storytime_spike2.py",
+    "scripts/storytime_spike2_blind.py",
+    "scripts/storytime_spike2_score.py",
+    "src/toybox/activities/_validator.py",
+    "src/toybox/activities/content_resolver.py",
+    "src/toybox/activities/element_corpus.py",
+    "src/toybox/activities/feedback.py",
+    "src/toybox/activities/generator.py",
+    "src/toybox/activities/generic_descriptors.py",
+    "src/toybox/activities/models.py",
+    "src/toybox/activities/roles.py",
+    "src/toybox/activities/themes.py",
+    "src/toybox/activities/time_of_day.py",
+    "src/toybox/ai/__main__.py",
+    "src/toybox/ai/client.py",
+    "src/toybox/ai/labeled_events.py",
+    "src/toybox/ai/local.py",
+    "src/toybox/ai/local_benchmark.py",
+    "src/toybox/ai/tools.py",
+    "src/toybox/api/activities.py",
+    "src/toybox/api/banned_themes_settings.py",
+    "src/toybox/api/rewards.py",
+    "src/toybox/core/pin.py",
+    "src/toybox/core/pin_rate_limit.py",
+    "src/toybox/db/connection.py",
+    "src/toybox/image_gen/pipeline.py",
+    "src/toybox/main.py",
+    "src/toybox/personas/loader.py",
+    "src/toybox/personas/models.py",
+    "src/toybox/storage/images.py",
+    "tests/fixtures/eval/README.md",
+    "tests/fixtures/uat/m2-5/README.md",
+    "tests/integration/test_persona_library_phase_k_attrs.py",
+    "tests/integration/test_phase_o_wire_shape.py",
+    "tests/test_repo_hygiene.py",
+    "tests/unit/activities/test_phase_o_types_ts_codegen.py",
+    "tests/unit/activities/test_taxonomies.py",
+    "tests/unit/ai/test_local_benchmark.py",
+    "tests/unit/image_gen/test_pipeline_stub.py",
+    "tools/gen_types_ts.py"
+  ]
+}

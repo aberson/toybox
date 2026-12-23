@@ -24,7 +24,7 @@ class Theme(StrEnum):
     files (``data/jokes/jokes.json``, ``data/songs/manifest.json``)
     and in template ``recommended_themes`` arrays.
 
-    The original 12 themes are from documentation/phase-k-plan.md §5;
+    The original 12 themes are from docs/phase-k-plan.md §5;
     ``feelings`` was added in Phase M Step M8 to back the SEL
     (social-emotional learning) templates introduced in M9-M12.
     """

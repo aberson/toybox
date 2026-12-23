@@ -1,6 +1,6 @@
 # Phase F — Sprite pipeline alternatives investigation (2026-05-08)
 
-> Research-only investigation triggered by [F9 smoke gate failing on 2026-05-07](2026-05-07-toy-action-sprites-smoke.md) (c10.dll crash on 8 GB VRAM) AND a constraint relaxation from the operator: **fidelity / subject identity is no longer required; action verb + emotion legibility is the load-bearing requirement; cartoon style is preferred over pixel-art**. This document scopes the design space and recommends a v1.5 target. No code changes here. The full Phase F build plan ([phase-f-toy-action-sprites.md](../plan/phase-f-toy-action-sprites.md)) remains the canonical reference for what's currently shipped.
+> Research-only investigation triggered by [F9 smoke gate failing on 2026-05-07](2026-05-07-toy-action-sprites-smoke.md) (c10.dll crash on 8 GB VRAM) AND a constraint relaxation from the operator: **fidelity / subject identity is no longer required; action verb + emotion legibility is the load-bearing requirement; cartoon style is preferred over pixel-art**. This document scopes the design space and recommends a v1.5 target. No code changes here. The full Phase F build plan ([phase-f-toy-action-sprites.md](../archived-plans/phase-f-toy-action-sprites.md)) remains the canonical reference for what's currently shipped.
 
 ## Why this investigation exists
 

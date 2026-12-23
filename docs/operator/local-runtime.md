@@ -8,7 +8,7 @@ escalation path.
 
 Read end-to-end the first time you bring up local inference on a host;
 subsequent installs can lean on the install + pull commands plus the smoke
-check. See [`../plan/phase-e.md`](../plan/phase-e.md) for the full Phase E
+check. See [`../plan/phase-e.md`](../archived-plans/phase-e.md) for the full Phase E
 context and how this step feeds E1b (smoke probe) and E1c (benchmark +
 decision doc).
 
@@ -393,7 +393,7 @@ Q5_K_M fails E1c benchmark on the home GPU. Practical extension for the
 image-gen and image-gen is non-negotiable for current operational use.
 
 In both cases, write the cloud-burst decision into
-`documentation/local-model-decision.md` as part of E1c, including:
+`docs/local-model-decision.md` as part of E1c, including:
 - Which sku (H100 / A100-80 / A100-40 / 4090)
 - Estimated cost per Phase E3 training run (Unsloth LoRA fine-tune of 7B
   on the redacted SFT corpus — typically 1–3 hours on an A100, so $2–8
@@ -433,8 +433,8 @@ JSONL before scp/rsync to the pod.
 
 ## References
 
-- [phase-e.md Step 25a](../plan/phase-e.md#step-25a-e1a--install-runtime--ggufs) — what this runbook delivers
-- [phase-e.md Appendix § Adapter × mode matrix](../plan/phase-e.md#adapter--mode-matrix) — how `TOYBOX_GENERATOR_ADAPTER` + `TOYBOX_GENERATOR_MODE` compose
+- [phase-e.md Step 25a](../archived-plans/phase-e.md#step-25a-e1a--install-runtime--ggufs) — what this runbook delivers
+- [phase-e.md Appendix § Adapter × mode matrix](../archived-plans/phase-e.md#adapter--mode-matrix) — how `TOYBOX_GENERATOR_ADAPTER` + `TOYBOX_GENERATOR_MODE` compose
 - [Phase F.5 8 GB feasibility report](../runs/2026-05-06-phase-f-8gb-feasibility.md) — measured 6.11 GB SDXL peak that drives the contention analysis
 - [Ollama API docs](https://github.com/ollama/ollama/blob/main/docs/api.md) — OpenAI-compatible endpoints at `/v1/...`
 - [Qwen2.5-7B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) — upstream

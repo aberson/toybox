@@ -28,7 +28,7 @@ Latency/throughput: single-worker GPU, FIFO queue, ~4-step LCM at 512px — a st
 - Code: `src/toybox/image_gen/pipeline.py` (IPA load, `set_ip_adapter_scale`, `ip_adapter_image`, `_build_prompt`)
 - Code: `src/toybox/image_gen/worker.py` (`_fresh_seed`, per-slot job dispatch, per-job seed persistence)
 - Code: `src/toybox/image_gen/models.py` (`ACTION_PROMPTS`, `GenerationContext`)
-- `documentation/plan/awaiting-uat/phase-p-plan.md` § Design Decisions (IPA Plus, `IP_ADAPTER_SCALE`, ControlNet-OpenPose escape hatch)
+- `docs/archived-plans/phase-p-plan.md` § Design Decisions (IPA Plus, `IP_ADAPTER_SCALE`, ControlNet-OpenPose escape hatch)
 - `project_phase_p_planning_2026-05-18.md` (Phase P scope; SD 1.5 vs SDXL distinction)
 - `project_kids_profiles.md` (Child A / Child B recognition payoff)
 - Incident: Phase P (IPA replaces hex-token identity kludge); Phase P P7/P7b (scale tuned, pinned at 0.6)

@@ -125,7 +125,7 @@ def test_guard_detects_a_planted_violation() -> None:
         r"C:\Users\x\dev",
         "http://<lan-ip>:4000/child",
         "- **Operator:** aberson",
-        "documentation/plan/how-to-run.md",
+        "docs/plan/how-to-run.md",
     ]
     for line in allowed:
         assert not _violations_in(line, "allowed"), line

@@ -140,7 +140,7 @@ def _emit_animation_union() -> str:
     Phase L L1: order is preserved as member-definition order (NOT
     alphabetical) so the parent UI's reward-animation dropdown in
     ``RewardsList`` (L6) renders the six options in the spec order
-    documented in ``documentation/phase-l-plan.md``.
+    documented in ``docs/phase-l-plan.md``.
     """
     parts = " | ".join(f'"{member.value}"' for member in Animation)
     return f"export type Animation = {parts};"

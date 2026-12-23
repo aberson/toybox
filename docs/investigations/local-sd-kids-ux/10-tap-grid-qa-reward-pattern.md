@@ -60,8 +60,8 @@ end-to-end, then add body systems as a second data file to prove zero-code reuse
 - `src/toybox/activities/templates/branching/request_activity.json` (the
   `meet_element_*` templates: intro/fact/hook + `ending_step` song)
 - `src/toybox/image_gen/pipeline.py` (cartoon LoRA + IPA + transparent PNG)
-- `documentation/plan/activity-loop.md` § Step shape, § Lazy step insertion (G2)
-- `documentation/investigations/local-sd-kids-ux/plan.md` (grounding bullets 09-11)
+- `docs/plan/activity-loop.md` § Step shape, § Lazy step insertion (G2)
+- `docs/completed/local-sd-kids-ux-investigation.md` (grounding bullets 09-11)
 
 ## Open questions
 - Board state persistence: where does "which cells are filled" live per child?

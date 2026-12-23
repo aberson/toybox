@@ -63,9 +63,9 @@ NO-GO** (that verdict requires both engines to miss).
 | `scripts/storytime_spike2_blind.py` | 3040 | blind packager — verify, blind, order, key |
 | `scripts/storytime_spike2_score.py` | 4116 | scorer — gates, GO bar, verdict |
 | `scripts/spike2_render_{chatterbox,neutts}.py` | 315 | per-engine CLIs behind isolated venvs |
-| `documentation/operator/storytime-spike2-audition-protocol.md` | 437 | the measurement protocol |
-| `documentation/operator/storytime-spike2-run.md` | 1277 | operator runbook |
-| `documentation/operator/voice-recording-session.md` | 310 | parent recording script (updated) |
+| `docs/operator/storytime-spike2-audition-protocol.md` | 437 | the measurement protocol |
+| `docs/operator/storytime-spike2-run.md` | 1277 | operator runbook |
+| `docs/operator/voice-recording-session.md` | 310 | parent recording script (updated) |
 
 Mechanical gates that run before any human listens: capture QC (clipping, room
 tone, duration, level) → reference authentication → whisper text gate (WER +

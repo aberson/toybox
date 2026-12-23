@@ -45,8 +45,8 @@ uv run --extra image_gen python -m toybox.main --host 0.0.0.0 --port 8000
 
 **Doc updates landed during UAT** (commits `869bb0d` + `1ea0a89`):
 - README "Run on iPad" section now sets `TOYBOX_LAN_IP` in the same command that launches the backend
-- `documentation/operator/ipad-setup.md` prereqs explain WHY the env var matters (allow-list computed from process env at request time)
-- `documentation/operator/ipad-setup.md` troubleshooting matrix row title now names the symptom ("parent approve doesn't sync to kiosk") and the log signature, so a future operator greps the matrix and finds it
+- `docs/operator/ipad-setup.md` prereqs explain WHY the env var matters (allow-list computed from process env at request time)
+- `docs/operator/ipad-setup.md` troubleshooting matrix row title now names the symptom ("parent approve doesn't sync to kiosk") and the log signature, so a future operator greps the matrix and finds it
 - WS server now logs `WARN: ws origin rejected: origin=... allow_list=... (set TOYBOX_LAN_IP env var to add http://<lan-ip>:4000)` on every 403 so the next mismatch (e.g. wrong IP, wrong port) is diagnosable from the log alone
 
 ## Phase G overall

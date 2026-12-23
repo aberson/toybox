@@ -488,7 +488,7 @@ class ActivityResponse(BaseModel):
     # approve handler always writes a value (defaulting to ``"random"``).
     # The kiosk reads this off the WS envelope to know which reward
     # step will be appended at activity end. See
-    # documentation/phase-l-plan.md §2 for the NULL-not-coerced contract.
+    # docs/phase-l-plan.md §2 for the NULL-not-coerced contract.
     reward_type: Literal["picture", "joke", "song", "random", "none"] | None = None
     # Phase O Step O2: surface the activity's source template id at the
     # top of the wire response. Persisted in the summary envelope's
@@ -580,7 +580,7 @@ class ApproveRequest(BaseModel):
     when the parent UI omits the field, persisted to
     ``activities.reward_type``. ``None`` from the wire → server writes
     ``"random"``; persisted NULL means "legacy pre-L row" and is never
-    produced by this code path post-L4. See documentation/phase-l-plan.md
+    produced by this code path post-L4. See docs/phase-l-plan.md
     §"ApproveRequest" + §8.
 
     L follow-up Change D: the ``"none"`` member is the explicit opt-out
@@ -3225,7 +3225,7 @@ def _do_propose(
     # terminal advance, see L3/L4) replaces it. Propose-time inserts
     # only seq=1; the L4 reward row is appended lazily when the kid
     # clears the last renderable template step. See
-    # ``documentation/phase-l-plan.md`` for the surface-deletion
+    # ``docs/phase-l-plan.md`` for the surface-deletion
     # rationale.
 
     # Phase C step 15: write a labeled_events row BEFORE returning the
@@ -5710,7 +5710,7 @@ def _has_reward_step(conn: sqlite3.Connection, activity_id: str) -> bool:
 def _build_reward_step_metadata(resolved: ResolvedReward) -> dict[str, Any]:
     """Phase L Step L4: build the per-step metadata blob for a reward step.
 
-    Mirrors the wire shape locked in documentation/phase-l-plan.md §8:
+    Mirrors the wire shape locked in docs/phase-l-plan.md §8:
     every key is present in every reward kind (uniform shape on the
     kiosk wire) but only the kind-appropriate keys carry non-NULL
     values. The L3 resolver already filtered the values per-kind; we

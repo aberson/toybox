@@ -62,7 +62,7 @@ class Animation(StrEnum):
 # Declared as a ``typing.Literal`` alias rather than a StrEnum because
 # the five values are wire-only — they never appear as Python attribute
 # accesses; the API layer and resolver consume them as raw strings. Per
-# documentation/phase-l-plan.md design decision.
+# docs/phase-l-plan.md design decision.
 RewardType = Literal["picture", "joke", "song", "random", "none"]
 
 # Phase G: pattern + max length for step ids used as branch targets.
@@ -192,7 +192,7 @@ class Step(BaseModel):
     kind: StepKind = "text"
     # Phase K K3: corpus entry id for ``song`` / ``joke`` step kinds.
     # Pattern + length echoed from corpus-entry-id format in
-    # documentation/phase-k-plan.md §2 "Identifier formats".
+    # docs/phase-k-plan.md §2 "Identifier formats".
     corpus_id: str | None = Field(default=None, min_length=1, max_length=64)
     # Phase K K3: when true on a ``song`` / ``joke`` step, the engine
     # picks a corpus entry from ``recommended_themes`` at creation
@@ -257,7 +257,7 @@ class Step(BaseModel):
         corpus at advance time)") renders verbatim on the kiosk. The
         validator now refuses the shape so a future template author
         cannot reintroduce the regression. See
-        ``documentation/phase-l-plan.md`` § L5 for the surface deletion.
+        ``docs/phase-l-plan.md`` § L5 for the surface deletion.
         """
         if self.kind in ("song", "joke"):
             # Phase L Step L5: ``auto=true`` no longer has a runtime
@@ -267,7 +267,7 @@ class Step(BaseModel):
                 raise ValueError(
                     f"step id={self.id!r} kind={self.kind!r} sets `auto=true`, "
                     f"but the embedded picker was removed in Phase L Step L5 "
-                    f"(see documentation/phase-l-plan.md). Pin a specific "
+                    f"(see docs/phase-l-plan.md). Pin a specific "
                     f"corpus entry via `corpus_id` instead."
                 )
             if self.corpus_id is None:

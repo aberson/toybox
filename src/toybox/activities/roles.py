@@ -10,7 +10,7 @@ Defines:
 * :data:`ROLE_DISPLAY_NAMES` — title-cased rendering for parent UI /
   authoring tools. ``Role.guide_mentor`` → ``"Guide / Mentor"``.
 * :data:`ROLE_DEFAULTS` — per-role default spontaneity rates ``{jokes_rate,
-  songs_rate}`` per documentation/phase-k-plan.md §5. The kiosk advance
+  songs_rate}`` per docs/phase-k-plan.md §5. The kiosk advance
   engine reads these to compute ``effective_rate = max(persona.rate,
   max(role.rate for role in cast))`` per content type.
 * :data:`DEFAULT_ROLE_SPONTANEITY_RATES` — alias for :data:`ROLE_DEFAULTS`
@@ -67,7 +67,7 @@ class SpontaneityRatePair(TypedDict):
     songs_rate: float
 
 
-# Per-role spontaneity defaults from documentation/phase-k-plan.md §5
+# Per-role spontaneity defaults from docs/phase-k-plan.md §5
 # "Default role spontaneity rates". DO NOT INVENT — values are the
 # verbatim numerics from the plan table. K15's max-rate computation
 # reads these.

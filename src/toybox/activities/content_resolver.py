@@ -866,7 +866,7 @@ def _pick_weighted(
 ) -> ResolvedToy:
     """Pick one toy from ``candidates`` weighted by the role's persona bias.
 
-    Semantics per documentation/phase-k-plan.md §6:
+    Semantics per docs/phase-k-plan.md §6:
 
     * ``weight_for_role`` is the persona's relative preference for this
       role (e.g. wizard.json: ``quest_giver: 1.5``).
@@ -1147,7 +1147,7 @@ def _coerce_weight(raw: object) -> float | None:
 # of the activity + a requested type, returns a :class:`ResolvedReward`
 # (or ``None`` when no reward is available across the fallback chain).
 #
-# Algorithm (locked per documentation/phase-l-plan.md §7 L3):
+# Algorithm (locked per docs/phase-l-plan.md §7 L3):
 #
 # 1. Compute the activity's themes as the UNION of (a) the template's
 #    ``recommended_themes`` and (b) themes extracted from the most
@@ -1231,7 +1231,7 @@ class ResolvedReward:
     """The picked reward in a uniform shape for the kiosk wire envelope.
 
     One dataclass for all three kinds so the L4 handler can return it
-    verbatim. Per documentation/phase-l-plan.md §8 the wire shape is:
+    verbatim. Per docs/phase-l-plan.md §8 the wire shape is:
 
     * ``kind`` — the type discriminator (also the L4 step row's
       ``kind`` column value).

@@ -104,7 +104,7 @@ toybox/
 ├── README.md
 ├── AGENTS.md                       # references parent dev/AGENTS.md + project specifics
 ├── CLAUDE.md                       # @AGENTS.md
-├── documentation/
+├── docs/
 │   ├── plan.md                     # top-level index (see also plan/*.md)
 │   ├── plan/                       # progressive-disclosure sub-plans
 │   ├── architecture.md             # design decisions, deeper than plan

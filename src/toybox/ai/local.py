@@ -24,7 +24,7 @@ On success it writes a marker file at
 ``data/models/.probe-pass-<iso>.json`` that the Step 25c benchmark CLI
 reads as its "passed probe within the last hour" prerequisite.
 
-Done-when contract (from ``documentation/plan/phase-e.md`` §"Step 25b"):
+Done-when contract (from ``docs/archived-plans/phase-e.md`` §"Step 25b"):
 
 * CLI parses one fixture activity end-to-end with no exceptions.
 * Marker file written to ``data/models/`` on success.
@@ -100,7 +100,7 @@ _logger = logging.getLogger(__name__)
 
 #: Env var the operator sets to point at a running local OpenAI-compatible
 #: runtime. Default matches Ollama's stock listener per
-#: ``documentation/plan/phase-e.md``.
+#: ``docs/archived-plans/phase-e.md``.
 LOCAL_RUNTIME_URL_ENV: Final[str] = "TOYBOX_LOCAL_RUNTIME_URL"
 DEFAULT_LOCAL_RUNTIME_URL: Final[str] = "http://localhost:11434"
 

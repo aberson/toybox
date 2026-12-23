@@ -1,6 +1,6 @@
 """Phase K K1 — verify the 4 built-in persona JSONs round-trip through
 the loader with the documented role_weights / voice_profile /
-spontaneity_rates defaults from documentation/phase-k-plan.md §5.
+spontaneity_rates defaults from docs/phase-k-plan.md §5.
 
 Acceptance #7: every built-in persona JSON loads and the loader writes
 the expected defaults to the DB row. The loader path (vs. raw JSON

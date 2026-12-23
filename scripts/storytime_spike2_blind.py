@@ -9,7 +9,7 @@ the artifacts the family session needs:
                           PLAYLIST.txt index that is deliberately NOT a play order
     <out_dir>/../key/     key dir       -- KEY-<seed>-<roster>.json (Claude holds it)
 
-Contract source: ``documentation/operator/storytime-spike2-audition-protocol.md``
+Contract source: ``docs/operator/storytime-spike2-audition-protocol.md``
 (sections 2, 3, 5, 7). This module is the *mechanical* enforcement of that
 protocol: every rule it can check in code it checks in code and refuses, rather
 than trusting the operator to have read the prose.
@@ -2780,7 +2780,7 @@ def build_blind_set(
 
     key_doc = {
         "schema": KEY_SCHEMA,
-        "protocol": "documentation/operator/storytime-spike2-audition-protocol.md",
+        "protocol": "docs/operator/storytime-spike2-audition-protocol.md",
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "seed": seed,
         "roster_sha8": roster,

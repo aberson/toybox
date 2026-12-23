@@ -6,7 +6,7 @@ upserts a row into the ``personas`` table with ``source='library'``. The
 matching avatar is copied to ``<data_dir>/images/personas/<id>.png`` if not
 already present with the same SHA-256 content.
 
-Per ``documentation/plan.md`` §Failure Modes: a malformed or invalid
+Per ``docs/plan.md`` §Failure Modes: a malformed or invalid
 persona JSON is logged and skipped — startup continues.
 """
 

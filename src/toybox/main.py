@@ -32,7 +32,7 @@ from __future__ import annotations
 # boot probe. ``load_dotenv`` does NOT override existing shell env vars by
 # default, so explicit shell-level config still wins (matches the project's
 # prior posture for users who set vars in their terminal). See
-# ``documentation/operator/image-gen-runtime.md`` for the env-var reference.
+# ``docs/operator/image-gen-runtime.md`` for the env-var reference.
 from dotenv import load_dotenv
 
 load_dotenv()

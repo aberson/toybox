@@ -4,7 +4,7 @@ When the slot-fill engine (K4) cannot fill an ``optional_roles`` slot
 because the toy pool is too small, the role assignment falls back to
 a generic descriptor (RoleAssignment.generic_descriptor) and that
 string lands in the rendered step body via the standard slot-fill
-substitution path. Plan-doc references (e.g. documentation/phase-k-plan.md
+substitution path. Plan-doc references (e.g. docs/phase-k-plan.md
 §"Existing context": "a mysterious stranger", "a friendly villager")
 describe the *flavor* of these fallbacks.
 

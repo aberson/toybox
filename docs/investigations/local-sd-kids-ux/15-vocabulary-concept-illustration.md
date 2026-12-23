@@ -66,7 +66,7 @@ preview.
 - `src/toybox/image_gen/pipeline.py` (SD 1.5 + LCM + IP-Adapter; 512px PNG).
 - `frontend/src/child/components/ClickableText.tsx` (K9 word-tap tokenizer).
 - `frontend/src/child/components/StepCard.tsx` (ClickableText mount + flag threading).
-- `documentation/investigations/local-sd-kids-ux/plan.md` (tech grounding, kids).
+- `docs/completed/local-sd-kids-ux-investigation.md` (tech grounding, kids).
 - `project_phase_k_complete_2026-05-16.md` (K9 click-to-read provenance).
 
 ## Open questions

@@ -68,7 +68,7 @@ measure end-to-end latency on the operator's GPU before widening.
 - `src/toybox/activities/adventure.py` (beat engine, kinds, MAX_ADVENTURE_BEATS=6)
 - `src/toybox/image_gen/pipeline.py` (SD 1.5 + LCM + IPA Plus, 4-step, 512px, 120s)
 - `src/toybox/image_gen/worker.py` (single FIFO worker, WS `toy_actions` envelopes, supersede)
-- `documentation/investigations/local-sd-kids-ux/plan.md` § Tech grounding
+- `docs/completed/local-sd-kids-ux-investigation.md` § Tech grounding
 - `.claude/rules/frontend-ui.md` (kiosk dev-server / single-worker note)
 - Memory: `project_phase_w_complete_2026-06-20.md` (W4 engine, W5 boss fights)
 - Phase: Phase W (W4 dynamic adventure, W5 boss-fight climax)

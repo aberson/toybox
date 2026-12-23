@@ -65,8 +65,8 @@ the F2 CLI / stub seam. Eyeball identity drift beat-to-beat before wiring any UI
 - `src/toybox/image_gen/models.py` (`ACTION_SLOTS`, `GenerationContext`)
 - `src/toybox/image_gen/worker.py` (single-worker FIFO queue, per-job seed/supersede)
 - `src/toybox/activities/templates/branching/request_story.json` (beat/`action_slot`/role shape)
-- `documentation/plan/activity-loop.md` § Step shape, § State machine
-- `documentation/investigations/local-sd-kids-ux/plan.md` (tech grounding, kids)
+- `docs/plan/activity-loop.md` § Step shape, § State machine
+- `docs/completed/local-sd-kids-ux-investigation.md` (tech grounding, kids)
 
 ## Open questions
 - Per-beat scene backdrop vs one consistent setting for the whole book — does a

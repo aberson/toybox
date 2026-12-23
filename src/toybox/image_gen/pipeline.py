@@ -206,7 +206,7 @@ def _build_prompt(slot: str, ctx: GenerationContext) -> str:
     Plus reference image now carries identity/colour conditioning, and
     public benchmarks showed hex tokens biased SD 1.5 tokenizers
     toward rendering literal text glyphs of the codes. See
-    ``documentation/phase-p-plan.md`` §"Design Decisions".
+    ``docs/phase-p-plan.md`` §"Design Decisions".
 
     ``ctx.tags`` may be empty — the comma is unconditional but
     consecutive commas remain visible to the diffuser; that's fine

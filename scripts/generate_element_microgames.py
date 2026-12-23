@@ -42,7 +42,7 @@ template-graph validator happy (no orphan branches).
 ``peer_in_family`` raises ``ValueError`` on Sodium (``na-11``) and
 Calcium (``ca-20``) because each is the SOLE entry in its family at
 age_band 3-5 (caught by N3 build, documented in
-``documentation/phase-n-plan.md`` §2). Per plan §5 N4, we fall back to
+``docs/phase-n-plan.md`` §2). Per plan §5 N4, we fall back to
 using one of the element's own ``story_seed_hooks`` entries as the
 "correct" step-2 choice text — the cross-family peer is still the
 distractor, so the template's STRUCTURE is unchanged (still a 2-choice

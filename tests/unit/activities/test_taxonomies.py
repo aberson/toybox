@@ -3,7 +3,7 @@
 These tests assert that:
 
 * :class:`toybox.activities.roles.Role` covers exactly the 10 canonical
-  role names from documentation/phase-k-plan.md §5.
+  role names from docs/phase-k-plan.md §5.
 * :class:`toybox.activities.themes.Theme` covers exactly the 13 theme
   names: the 12 from §5 plus the Phase M Step M8 ``feelings`` addition
   used by the SEL templates introduced in M9-M12.

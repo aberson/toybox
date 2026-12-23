@@ -15,7 +15,7 @@ adapter encodes the recipe that works.
 
 First proven on the Phase X room-import feature (2026-06-21): spec
 `frontend/playwright/room-import.spec.ts`, verdict
-`documentation/runs/2026-06-21-room-import-uat.md`. See `project_playwright_uat_harness` memory.
+`docs/runs/2026-06-21-room-import-uat.md`. See `project_playwright_uat_harness` memory.
 
 ## Invocation
 
@@ -113,7 +113,7 @@ auth/nav in this skill; keep the generic drive + verdict in `/judge-ui`.
 Hand the stage screenshots + the `/api` read-back JSON + the flow rubric to **`/judge-ui`** (or
 dispatch the vision-judge sub-agent directly per `/judge-ui`'s run loop). It cross-checks pixels
 against the read-back, and on uncertainty escalates to you rather than auto-passing. The verdict
-doc lands in `documentation/runs/<date>-<flow>-uat.md`, last line `VERDICT: PASS|FAIL|ESCALATE`.
+doc lands in `docs/runs/<date>-<flow>-uat.md`, last line `VERDICT: PASS|FAIL|ESCALATE`.
 
 ## Step 5 — Teardown (default on; `--keep-up` to skip)
 

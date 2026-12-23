@@ -127,7 +127,7 @@
         },
         {
           "id": 15,
-          "statement": "The verdict doc is written to `documentation/runs/<date>-<flow>-uat.md` and its FINAL line is exactly one of `VERDICT: PASS`, `VERDICT: FAIL`, or `VERDICT: ESCALATE`.",
+          "statement": "The verdict doc is written to `docs/runs/<date>-<flow>-uat.md` and its FINAL line is exactly one of `VERDICT: PASS`, `VERDICT: FAIL`, or `VERDICT: ESCALATE`.",
           "source": "SKILL.md, line 102",
           "defect_type": "required-content — fixed-form verdict line",
           "result": null

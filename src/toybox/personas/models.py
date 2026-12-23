@@ -31,7 +31,7 @@ from pydantic import BaseModel, ConfigDict, Field, RootModel, field_validator
 
 from ..activities.roles import Role
 
-# Per documentation/phase-k-plan.md §5: role_weights values are bounded
+# Per docs/phase-k-plan.md §5: role_weights values are bounded
 # to [0.0, 2.0]; weights are relative — the engine normalizes them per
 # role-slot pick.
 _ROLE_WEIGHT_MIN: Final[float] = 0.0

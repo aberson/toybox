@@ -227,7 +227,7 @@ def record_generation(
 
     ``tool_calls`` is the per-generation tool-call telemetry produced
     by loop-mode generators (see
-    ``documentation/plan/phase-e.md`` §"Tool-call telemetry shape").
+    ``docs/archived-plans/phase-e.md`` §"Tool-call telemetry shape").
     ``None`` (the default) leaves the column NULL so single-shot rows
     are byte-identical to the pre-Step-28 path. Loop-mode callers pass
     a (possibly empty) list which is JSON-encoded and stored verbatim.
@@ -293,7 +293,7 @@ def get_tool_calls(
 
 
 # Phase K K15 surfaces: stable ``source`` values stamped on appended
-# interjection events. Per documentation/phase-k-plan.md §6 K15: the
+# interjection events. Per docs/phase-k-plan.md §6 K15: the
 # parent-insert endpoints log ``source: "parent_insert"`` and the
 # spontaneity advance-hook logs ``source: "spontaneity"``. The other
 # two interjection surfaces (K14 embedded + endings) currently don't

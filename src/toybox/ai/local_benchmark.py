@@ -15,7 +15,7 @@ CLI). This module ships two operator-facing entry points:
        --7b-results <path> --3b-results <path>``
 
    Reads two benchmark result files, applies the E1c threshold gate, and
-   writes ``documentation/local-model-decision.md`` with the verdict
+   writes ``docs/local-model-decision.md`` with the verdict
    (``7B`` / ``3B`` / ``cloud-burst``) and per-model metrics table.
 
 The two modes are mutually-exclusive flags on a single argparse parser
@@ -141,7 +141,7 @@ BENCHMARK_OUTPUT_DIR: Final[Path] = Path("data/models")
 PROBE_MAX_AGE: Final[timedelta] = timedelta(hours=1)
 
 #: Where the decision-doc is written by ``--write-decision-doc``.
-DECISION_DOC_PATH: Final[Path] = Path("documentation/local-model-decision.md")
+DECISION_DOC_PATH: Final[Path] = Path("docs/local-model-decision.md")
 
 #: ISO format used in marker / benchmark filenames. Colon-free for
 #: Windows filesystem compatibility (Windows rejects ``:`` in filenames).
@@ -1180,7 +1180,7 @@ def _render_decision_doc(
     result_3b: dict[str, Any],
     today: str,
 ) -> str:
-    """Build the markdown body of ``documentation/local-model-decision.md``."""
+    """Build the markdown body of ``docs/local-model-decision.md``."""
     table_header = (
         "| model | cold (s) | warm 1st-token (s) | TPS | peak VRAM (MiB) "
         "| schema validity (%) |\n"
@@ -1230,7 +1230,7 @@ def _render_decision_doc(
         f"## Contention answer for 8 GB hosts\n"
         f"\n"
         f"Operator: fill in (a) sequentialize / (b) 3B-only / (c) cloud-burst 7B. "
-        f'See documentation/plan/phase-e.md § Step 25c "Note on 8 GB hosts".\n'
+        f'See docs/archived-plans/phase-e.md § Step 25c "Note on 8 GB hosts".\n'
         f"\n"
         f"## Runtime choice rationale\n"
         f"\n"
@@ -1328,7 +1328,7 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         "--write-decision-doc",
         action="store_true",
         help=(
-            "Aggregate --7b-results and --3b-results into documentation/local-model-decision.md."
+            "Aggregate --7b-results and --3b-results into docs/local-model-decision.md."
         ),
     )
     parser.add_argument(

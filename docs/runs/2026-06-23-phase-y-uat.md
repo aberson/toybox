@@ -47,12 +47,12 @@ Backend (loopback) + `npm run dev`; propose + approve for **Child A**, then **Ch
 - Umbrella [#264](https://github.com/aberson/toybox/issues/264) closed.
 - Operator step issues [#267](https://github.com/aberson/toybox/issues/267) (M1) + [#274](https://github.com/aberson/toybox/issues/274) (M2) closed.
 - [#271](https://github.com/aberson/toybox/issues/271) (Step Y6 — kiosk backdrop layer) closed **retroactively**: the code shipped at `f878eb7` and passed code review, but its completion comment + close were missed during the `/build-phase` run (last comment was "Step Y6 started"). The umbrella's CODE-COMPLETE comment had claimed #268–273 closed; #271 had slipped.
-- Plan moved `documentation/plan/awaiting-uat/` → `documentation/plan/archive/` per the master-plan archive convention.
+- Plan moved `docs/plan/awaiting-uat/` → `docs/plan/archive/` per the master-plan archive convention.
 - master-plan Status table, README, and CLAUDE.md status surfaces updated to UAT-PASS.
 
 ## Addendum (2026-06-23) — M1 render gap discovered + remediated
 
-A later desktop vision pass (`documentation/runs/2026-06-23-uat-ui-vision-pass.md`) surfaced that the **scene library had not actually been rendered** at the time of the M1/M2 PASS above: `data/images/scenes/` did not exist and `GET /api/static/images/scenes/bedroom.png` returned **404**, so the kiosk backdrop was a broken-image placeholder rather than a scene. The original M1 "Scene PNGs written" PASS and the M2 "Backdrop renders" PASS were therefore **not actually true on this machine** — the GPU render had not been run.
+A later desktop vision pass (`docs/runs/2026-06-23-uat-ui-vision-pass.md`) surfaced that the **scene library had not actually been rendered** at the time of the M1/M2 PASS above: `data/images/scenes/` did not exist and `GET /api/static/images/scenes/bedroom.png` returned **404**, so the kiosk backdrop was a broken-image placeholder rather than a scene. The original M1 "Scene PNGs written" PASS and the M2 "Backdrop renders" PASS were therefore **not actually true on this machine** — the GPU render had not been run.
 
 **Remediation (operator-approved):** ran `uv run python scripts/batch_scenes.py` → **10/10 scenes rendered** (bedroom, forest, kitchen, space, lab, stage, castle, undersea, park, workshop), 0 failed (~50s, 4-step LCM). `GET .../scenes/bedroom.png` → **200**. Re-ran the kiosk vision flow on a clean DB: the bedroom scene now renders full-bleed behind the readable step card (screenshot in the vision-pass run-doc). M1 is now genuinely satisfied; M2's render-half is desktop-confirmed. `#264` remains closed.
 

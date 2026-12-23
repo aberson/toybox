@@ -9,7 +9,7 @@ value. The PUT is parent-scope only.
 Mirrors :mod:`toybox.api.image_gen_settings` minus the WebSocket
 publisher: the escalation pipeline reads the value per-request, not
 per-job, so no broadcast is required. See
-``documentation/plan/phase-h-parent-ux-revamp.md`` (decision log) for
+``docs/plan/phase-h-parent-ux-revamp.md`` (decision log) for
 the rationale.
 """
 

@@ -69,7 +69,7 @@ guardrails as all generation; layout-only changes carry none.
 - `frontend/src/child/components/ToyActionSprite.tsx` + `.module.css`
   (slot sprites, `idleBob`, `prefers-reduced-motion`).
 - `src/toybox/image_gen/pipeline.py`, `worker.py` (4-step LCM, single-worker FIFO).
-- `documentation/plan/activity-loop.md` § Step shape (`body` rendered on child app).
+- `docs/plan/activity-loop.md` § Step shape (`body` rendered on child app).
 - Incident: Phase S S1 (card surface), Phase M M3 (ElementCard), Phase W W5 (boss banner).
 
 ## Open questions

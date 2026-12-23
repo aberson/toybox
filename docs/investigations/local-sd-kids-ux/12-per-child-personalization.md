@@ -66,7 +66,7 @@ side by side before generalizing the resolver path.
 - Code: `src/toybox/image_gen/pipeline.py` (`_build_prompt`), `models.py`
   (`GenerationContext`: `toy_display_name`, `persona_display_name`, `tags`).
 - Memory: `project_kids_profiles.md` (Child A 6 / Child B 4), `project_phase_k_*`.
-- Plan: `documentation/investigations/local-sd-kids-ux/plan.md` (scope: Children
+- Plan: `docs/completed/local-sd-kids-ux-investigation.md` (scope: Children
   tab underused).
 
 ## Open questions

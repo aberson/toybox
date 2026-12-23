@@ -1,6 +1,6 @@
 // Phase O Step O2 — pure-helper unit tests for ``categorize()``.
 //
-// Per ``documentation/phase-o-plan.md`` §2 (Categorize logic):
+// Per ``docs/phase-o-plan.md`` §2 (Categorize logic):
 //
 //   Precedence: Elements > Feelings & Friends > Adventures.
 //

@@ -1,7 +1,7 @@
 """``python -m toybox.ai.client --check`` CLI entrypoint.
 
 Prints a one-shot diagnostic of token + capability state for the M1
-manual-setup step in ``documentation/plan.md``. Output is plain text,
+manual-setup step in ``docs/plan.md``. Output is plain text,
 one fact per line, designed to be eyeballed not parsed — the
 ``claude_capable=<True|False>`` line is the canonical happy/sad signal
 the plan references.

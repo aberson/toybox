@@ -200,7 +200,7 @@ def committed_dir(subdir: str) -> Path:
     Phase L L2 adds ``"rewards"`` to the whitelist so the rewards CRUD
     API can reuse the same staging → commit pipeline as the toys
     ingest. The choice here over a sibling rewards-specific function
-    (per documentation/phase-l-plan.md §"Image storage path"): a
+    (per docs/phase-l-plan.md §"Image storage path"): a
     single-line whitelist extension preserves one staging registry,
     one validation routine, and one janitor sweep across all image
     kinds, which keeps the producer/consumer surface stable per

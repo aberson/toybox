@@ -653,7 +653,7 @@ def test_decision_doc_no_leftover_tmp(
     assert rc == 0
     # The .md file exists.
     assert out_path.is_file()
-    # No `.tmp` leftover anywhere under documentation/.
+    # No `.tmp` leftover anywhere under docs/.
     leftovers = list(doc_dir.rglob("*.tmp"))
     assert leftovers == [], f"unexpected .tmp leftover: {leftovers}"
 

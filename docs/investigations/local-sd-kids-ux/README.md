@@ -88,7 +88,7 @@ SVD `.webp` removed 2026-06-21 — see [topic 13](13-local-sd-animation-from-sti
 
 Topic set assembled via `/user-brainstorm` over three rounds (10-topic seed + two
 gap-fill/scope rounds with the operator); see [topics.md](topics.md). Execution
-plan and the verbatim file template: [plan.md](plan.md). Each file was written by
+plan and the verbatim file template: [plan.md](../../completed/local-sd-kids-ux-investigation.md). Each file was written by
 an independent background sub-agent that read real code, docs, and memory and was
 instructed to cite only verified references (no invented sources). Tiering = impact
 on the "make play/kiosk less boring" goal.
@@ -97,8 +97,8 @@ on the "make play/kiosk less boring" goal.
 
 - Project: [`toybox/CLAUDE.md`](../../../CLAUDE.md), [`.claude/rules/frontend-ui.md`](../../../.claude/rules/frontend-ui.md)
 - SD pipeline: `src/toybox/image_gen/{pipeline,worker,models,composite,animate,capability}.py`
-- Plan context: [`documentation/master-plan.md`](../../master-plan.md) and
-  `documentation/plan/` sub-docs; Phase plans for W (adventure), P (IP-Adapter
+- Plan context: [`docs/plans/master_plan.md`](../../archived-plans/master-plan.md) and
+  `docs/plan/` sub-docs; Phase plans for W (adventure), P (IP-Adapter
   image-gen redo), U/V (animation).
 - Feature lineage by phase: M (elements / element cards), L + Q (rewards), K + S
   (personas, avatars, gradients), G (branching gameplay).

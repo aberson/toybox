@@ -4,7 +4,7 @@
 // PlayQueueList to one of four sub-tabs (the fourth — "all" — passes
 // ``filterCategory: undefined`` and bypasses this helper entirely).
 //
-// Precedence (per documentation/phase-o-plan.md §2):
+// Precedence (per docs/phase-o-plan.md §2):
 //
 //   Elements > Feelings & Friends > Adventures
 //

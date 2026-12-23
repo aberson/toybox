@@ -46,7 +46,7 @@ Two independent measurement streams, which disagree by ~1 GB and must be reconci
 
 Three findings here contradict common folklore and matter for tuning: the **VAE decode, not the UNet loop, sets the peak** (at 768: denoise costs 0.30 GB over resident, one decode costs 1.35 GB); `enable_attention_slicing()` is a **measured exact no-op** under torch 2.x SDPA (the famous "~40% saving" is relative to pre-2.0 vanilla attention, which reproduced at 7.21 GB → 3.36 GB); and `enable_vae_slicing()` saves **literally nothing at batch=1** — `enable_vae_tiling()` is the single-image lever. 93% of the IP-Adapter cost is the CLIP ViT-H image encoder (1.177 GB), not the adapter (0.091 GB), and it is avoidable via precomputed embeds + `image_encoder_folder=None` ([diffusers IP-Adapter docs](https://huggingface.co/docs/diffusers/en/using-diffusers/ip_adapter)).
 
-**Stream 2 — toybox's own historical run docs on this same card** (pre-IP-Adapter SD 1.5 config): idle baseline **785 MiB**, peak during inference **4599 MiB**, steady-state with model loaded **4279 MiB**; a 300-job soak measured peak 4645 MiB / median 4451 MiB, 0 crashes ([`documentation/runs/2026-05-09-*`](#codebase)).
+**Stream 2 — toybox's own historical run docs on this same card** (pre-IP-Adapter SD 1.5 config): idle baseline **785 MiB**, peak during inference **4599 MiB**, steady-state with model loaded **4279 MiB**; a 300-job soak measured peak 4645 MiB / median 4451 MiB, 0 crashes ([`docs/runs/2026-05-09-*`](#codebase)).
 
 **Reconciliation:** stream 1 measures the torch caching allocator; stream 2 measures whole-process VRAM including the CUDA context, the driver's WDDM accounting, and non-torch allocations. The 785 MiB idle baseline is roughly that delta. The two do not fully reconcile (2.62 + 0.79 ≈ 3.4 GB vs 4.6 GB observed), so **plan against the higher number**. Post-Phase-P (IP-Adapter re-added) peak is **estimated at 5–6 GB and has never been measured** — the P7 operator smoke that would measure it is still in `awaiting-uat`. That estimate is independently corroborated by the first-party +1.271 GB IPA figure: 4.279 + 1.271 ≈ 5.55 GB steady-state, 4.599 + 1.271 ≈ 5.87 GB peak.
 
@@ -76,7 +76,7 @@ Headroom:                               ~2.4 GB minus Whisper
 
 - **Qwen2.5-7B Q4_K_M (~6.2–6.5 GB): NO.** Total ≈ 11.8–12.1 GB on an 8.0 GB card — a ~50% overcommit. Not close. Even *alone*, the 7B leaves ~1.5 GB, which cannot host SD even at `enable_model_cpu_offload()`'s 2.00 GB reserved.
 - **3B/4B Q4 (~3.2–4.2 GB): NO under current config.** Total ≈ 8.8–9.8 GB. Marginal-to-over.
-- This independently reproduces toybox's own operator runbook conclusion, reached from different numbers: only a **3B Q5_K_M (~2.4 GB) can coexist, and 7B Q4_K_M cannot** ([`documentation/operator/image-gen-runtime.md`](#codebase)).
+- This independently reproduces toybox's own operator runbook conclusion, reached from different numbers: only a **3B Q5_K_M (~2.4 GB) can coexist, and 7B Q4_K_M cannot** ([`docs/operator/image-gen-runtime.md`](#codebase)).
 
 #### Windows makes the failure mode worse, not better
 
@@ -303,7 +303,7 @@ The opportunity: you cannot lose persona fidelity you were never delivering. Any
 1. **No Claude reference outputs exist.** All **9,202** `labeled_events` rows (2026-05-08 → 2026-08-06) are `generator_path='offline'` — zero `claude`, zero `local`. There is nothing to A/B against.
 2. **Zero judge scores anywhere.** `judge_scores_json` is NULL on all 9,202 rows, because `get_judge_call()` returns None without an on-disk OAuth token and the sampler silently no-ops. Consequences: `--sft-export` **exports 0 rows** (verified by running it; `--all` exports 9,202), and `baseline_scores.json` is 20/20 `placeholder:true`, which makes the CI regression gate a **no-op that always returns `passed=True`**.
 3. **`eval_run` cannot generate through any model.** Generation is hardcoded to the offline template generator via `generate_for_fixture` → `activities.generator.generate`. There is a `--judge` flag but **no `--generator` flag**. `--judge claude` currently only scores template output.
-4. **The A/B driver does not exist.** `eval_compare.py` (per-dimension delta + bootstrap 95% CI) is planned but absent, as are `scripts/train_lora.py` and `documentation/local-model-decision.md`. `LocalActivityGenerator.generate_activity` still raises `NotImplementedError`.
+4. **The A/B driver does not exist.** `eval_compare.py` (per-dimension delta + bootstrap 95% CI) is planned but absent, as are `scripts/train_lora.py` and `docs/local-model-decision.md`. `LocalActivityGenerator.generate_activity` still raises `NotImplementedError`.
 
 `local_benchmark.py` measures cold start, first-token latency, steady-state TPS, peak VRAM, and `schema_validity_percent` against 7B/3B threshold gates — it is a **performance + schema-validity** benchmark with no rubric scoring, so it cannot answer "is the local model as good as Claude."
 
@@ -448,7 +448,7 @@ One risk to watch in this design: structured-output pressure measurably collapse
 
 ### <a name="codebase"></a>Codebase grounding (first-party, this repo)
 
-`src/toybox/ai/client.py` · `api/activities.py` · `core/escalation.py` · `ai/judge.py` · `ai/animator.py` · `ai/eval_dump.py` · `ai/eval_run.py` · `ai/local.py` · `ai/local_benchmark.py` · `image_gen/pipeline.py` · `image_gen/worker.py` · `image_gen/capability.py` · `audio/stt.py` · `tts/engine.py` · `db/migrations/0001,0014` · `documentation/runs/2026-05-09-*` · `documentation/plan/awaiting-uat/phase-p-plan.md` · `documentation/operator/image-gen-runtime.md` · `data/toybox.db` (9,202 rows queried directly) — 🟢 primary, verified by direct read and by executing `eval_dump` in both modes.
+`src/toybox/ai/client.py` · `api/activities.py` · `core/escalation.py` · `ai/judge.py` · `ai/animator.py` · `ai/eval_dump.py` · `ai/eval_run.py` · `ai/local.py` · `ai/local_benchmark.py` · `image_gen/pipeline.py` · `image_gen/worker.py` · `image_gen/capability.py` · `audio/stt.py` · `tts/engine.py` · `db/migrations/0001,0014` · `docs/runs/2026-05-09-*` · `docs/archived-plans/phase-p-plan.md` · `docs/operator/image-gen-runtime.md` · `data/toybox.db` (9,202 rows queried directly) — 🟢 primary, verified by direct read and by executing `eval_dump` in both modes.
 
 ---
 

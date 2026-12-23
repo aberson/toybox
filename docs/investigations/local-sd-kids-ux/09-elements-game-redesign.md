@@ -28,7 +28,7 @@ Prototype: build the three-step `element_microgame` against ~6 noble-gas/halogen
 - `src/toybox/activities/element_corpus.py` (Element model, `element_id` shape, `age_band`/`family`/`fun_fact`)
 - `src/toybox/activities/templates/branching/request_play.json` (existing per-element story steps; `element_id`, `action_slot`)
 - `src/toybox/image_gen/pipeline.py` (single-worker GPU, 4-step LCM — why reuse over per-tap gen)
-- `documentation/investigations/local-sd-kids-ux/topics.md`, `plan.md`
+- `docs/investigations/local-sd-kids-ux/topics.md`, `plan.md`
 - Memory: `project_phase_m_autonomous_block_2026-05-18.md` (element cards/sprites), `project_phase_q_planning_2026-05-19.md` (1:1 mapping), `project_phase_l_shipped_2026-05-17.md` (reward types), `project_kids_profiles.md`
 
 ## Open questions

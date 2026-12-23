@@ -60,10 +60,10 @@ investing in per-step bespoke art. Gate behind a per-child flag.
 ## References
 - `frontend/src/child/components/StepCard.tsx` (`Step N` label; `currentIndex`/`totalSteps`; cast sprite rendering)
 - `frontend/src/child/components/NextStepButton.tsx`
-- `documentation/plan/activity-loop.md` § State machine / Step shape / Lazy step insertion (G2)
+- `docs/plan/activity-loop.md` § State machine / Step shape / Lazy step insertion (G2)
 - `src/toybox/image_gen/pipeline.py` (SD 1.5 + LCM, single-worker, caching)
 - `.claude/rules/frontend-ui.md` (single uvicorn worker; iPad-portrait constraints)
-- `documentation/investigations/local-sd-kids-ux/topics.md`
+- `docs/investigations/local-sd-kids-ux/topics.md`
 - Incident: Phase G G4 (dropped "of N" denominator for branching)
 
 ## Open questions

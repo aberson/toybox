@@ -1,6 +1,6 @@
 # Activity-quality eval fixtures
 
-Canonical rubric definition: [`src/toybox/ai/rubric.py`](../../../src/toybox/ai/rubric.py). This README is the source-of-truth for the fixture set itself (layout, distribution, baseline workflow). The historical `documentation/eval-fixtures.md` was retired 2026-05-10 — its content was duplicative of `rubric.py` (rubric anchors) and this README (operational workflow).
+Canonical rubric definition: [`src/toybox/ai/rubric.py`](../../../src/toybox/ai/rubric.py). This README is the source-of-truth for the fixture set itself (layout, distribution, baseline workflow). The historical `docs/eval-fixtures.md` was retired 2026-05-10 — its content was duplicative of `rubric.py` (rubric anchors) and this README (operational workflow).
 
 ## Layout
 

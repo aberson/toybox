@@ -26,13 +26,13 @@ $OutFile  = Join-Path $TourDir 'tour.html'
 # token -> @{ path; width; format; quality }
 # format: 'jpeg' for photographic / painted art, 'png' for flat art.
 $Assets = @(
-    @{ Token = 'KIOSK';      Path = 'documentation/images/kiosk-persona.png';            Width = 880; Format = 'jpeg'; Quality = 82 },
+    @{ Token = 'KIOSK';      Path = 'docs/images/kiosk-persona.png';            Width = 880; Format = 'jpeg'; Quality = 82 },
     @{ Token = 'ELEM_H';     Path = 'data/images/elements/h-1.png';                      Width = 380; Format = 'jpeg'; Quality = 82 },
     @{ Token = 'ELEM_C';     Path = 'data/images/elements/c-6.png';                      Width = 380; Format = 'jpeg'; Quality = 82 },
     @{ Token = 'ELEM_FE';    Path = 'data/images/elements/fe-26.png';                    Width = 380; Format = 'jpeg'; Quality = 82 },
     @{ Token = 'ELEM_AU';    Path = 'data/images/elements/au-79.png';                    Width = 380; Format = 'jpeg'; Quality = 82 },
-    @{ Token = 'PERSONAS';   Path = 'documentation/images/personas-grid.png';            Width = 640; Format = 'jpeg'; Quality = 82 },
-    @{ Token = 'VRAM_PROBE'; Path = 'documentation/runs/2026-05-06-vram-probe-output.png'; Width = 430; Format = 'jpeg'; Quality = 82 }
+    @{ Token = 'PERSONAS';   Path = 'docs/images/personas-grid.png';            Width = 640; Format = 'jpeg'; Quality = 82 },
+    @{ Token = 'VRAM_PROBE'; Path = 'docs/runs/2026-05-06-vram-probe-output.png'; Width = 430; Format = 'jpeg'; Quality = 82 }
 )
 
 function Get-EncoderByMime {

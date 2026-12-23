@@ -85,7 +85,7 @@ _MISSING_WEIGHTS_HINT = (
     "  uv run python scripts/f5_download_sd15.py\n"
     "  uv run python scripts/f5_download_lcm.py\n"
     "  uv run python scripts/f5_download_cartoon_checkpoint.py\n"
-    "See documentation/operator/image-gen-runtime.md for the full setup."
+    "See docs/operator/image-gen-runtime.md for the full setup."
 )
 
 _logger = logging.getLogger("generate_persona_avatars")

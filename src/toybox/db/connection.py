@@ -1,7 +1,7 @@
 """SQLite connection helper.
 
 Every connection opened through :func:`connect` applies the four pragmas
-required by ``documentation/plan.md`` (WAL, synchronous=NORMAL,
+required by ``docs/plan.md`` (WAL, synchronous=NORMAL,
 foreign_keys=ON, busy_timeout=5000).
 
 We rely on the stdlib default ``isolation_level=""`` (Python opens an

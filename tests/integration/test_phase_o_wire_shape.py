@@ -1,6 +1,6 @@
 """Phase O Step O2 — wire-shape additions integration test.
 
-Pins three typed-field additions per ``documentation/phase-o-plan.md`` §2:
+Pins three typed-field additions per ``docs/phase-o-plan.md`` §2:
 
 1. :class:`toybox.api.activities.ActivityResponse` gains
    ``template_id: str | None`` — surfaced from

@@ -1,6 +1,6 @@
 # Phase F — Step F9 smoke gate (2026-05-07) — **FAIL**
 
-> Operator-run smoke gate for the Phase F toy action sprite pipeline. Per [phase-f-toy-action-sprites.md "Step F9"](../plan/phase-f-toy-action-sprites.md): "if any of the 8 criteria fails, file as a follow-up issue and fix before F10". This run failed criterion (1) "all 10 sprites generate without errors" because the backend process died via a native PyTorch crash mid-batch on the test toy. F10 is BLOCKED until the crash is root-caused.
+> Operator-run smoke gate for the Phase F toy action sprite pipeline. Per [phase-f-toy-action-sprites.md "Step F9"](../archived-plans/phase-f-toy-action-sprites.md): "if any of the 8 criteria fails, file as a follow-up issue and fix before F10". This run failed criterion (1) "all 10 sprites generate without errors" because the backend process died via a native PyTorch crash mid-batch on the test toy. F10 is BLOCKED until the crash is root-caused.
 
 ## Executive answer
 
@@ -102,7 +102,7 @@ This `cuda:0 vs cpu` mismatch is a Python-level exception (the worker caught it 
 ```
 Title: Phase F — c10.dll access violation crashes backend mid-sprite-batch
 Body:
-F9 smoke gate failed (see documentation/runs/2026-05-07-toy-action-sprites-smoke.md).
+F9 smoke gate failed (see docs/runs/2026-05-07-toy-action-sprites-smoke.md).
 
 Backend python.exe dies via c10.dll access violation (Exception 0xc0000005, fault
 offset 0x000000000007f804) during sustained SDXL+IP-Adapter+LoRA generation. Three

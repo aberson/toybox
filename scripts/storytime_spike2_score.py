@@ -275,7 +275,7 @@ ARTIFACT_KEYWORDS = (
 )
 
 # Divergences between the round-3 CANONICAL gate set (implemented here) and
-# documentation/operator/storytime-spike2-audition-protocol.md as it reads
+# docs/operator/storytime-spike2-audition-protocol.md as it reads
 # today.  Printed in every report so nobody has to diff two documents.
 PROTOCOL_DIVERGENCES = (
     "protocol s9 D lists the children's forced choice ('kid forced choice 4/4 "

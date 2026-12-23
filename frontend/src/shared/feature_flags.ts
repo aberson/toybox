@@ -22,7 +22,7 @@
 //     ``tests/integration/test_phase_k_feature_flag_lists_agree.py``
 //     fails CI if the three lists drift.
 //
-// Defaults mirror documentation/phase-k-plan.md §5 and the seeded
+// Defaults mirror docs/phase-k-plan.md §5 and the seeded
 // migration 0015 row values exactly. All true after Phase L Step L5.
 // Phase Z Z6 added ``neural_voice_enabled`` (migration 0031, default
 // true) — the kiosk-wide gate for Z5 neural-voice clip playback.

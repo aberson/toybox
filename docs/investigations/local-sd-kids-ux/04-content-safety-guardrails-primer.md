@@ -37,8 +37,8 @@ Recommended stack for toybox: keep negative prompt + cartoon model + template al
 ## References
 - `src/toybox/image_gen/pipeline.py` (`DEFAULT_NEGATIVE_PROMPT`, `safety_checker=None`, `_build_prompt`)
 - `src/toybox/image_gen/models.py` (`ACTION_PROMPTS`, `ACTION_SLOTS`, `GenerationContext`)
-- `documentation/investigations/local-sd-kids-ux/plan.md` § Tech grounding
-- `documentation/master-plan.md` (Stack: SD 1.5 + LCM-LoRA; image-gen invariants)
+- `docs/completed/local-sd-kids-ux-investigation.md` § Tech grounding
+- `docs/plans/master_plan.md` (Stack: SD 1.5 + LCM-LoRA; image-gen invariants)
 - Memory: `project_kids_profiles.md` (Child A 6, Child B 4)
 
 ## Open questions

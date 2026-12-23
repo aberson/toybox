@@ -1,6 +1,6 @@
 """In-memory rate-limit state for the parent PIN gate.
 
-The state machine matches the spec in ``documentation/plan.md`` Step 21:
+The state machine matches the spec in ``docs/plan.md`` Step 21:
 
 * Window: 5 wrong PIN attempts within 5 minutes triggers a lock.
 * Lock duration: 15 minutes from the 5th failure.

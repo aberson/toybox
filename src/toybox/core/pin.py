@@ -1,7 +1,7 @@
 """Parent PIN hashing + storage backed by argon2id.
 
 The hash parameters are pinned at ``m=65536, t=3, p=4`` per Step 21
-of ``documentation/plan.md``. The hash is persisted as a single row in
+of ``docs/plan.md``. The hash is persisted as a single row in
 the ``settings`` table under the key :data:`PIN_HASH_SETTING_KEY`; no
 schema migration is needed because ``settings`` is an existing
 key/value store from ``0001_initial.sql``.
@@ -146,7 +146,7 @@ def set_pin_hash(conn: sqlite3.Connection, pin: str) -> str:
 def clear_pin_hash(conn: sqlite3.Connection) -> None:
     """Drop the stored hash. Documented operator-recovery path.
 
-    Used by ``documentation/operator/recovery.md`` — the operator runs
+    Used by ``docs/operator/recovery.md`` — the operator runs
     this manually (or via DB edit) to re-enter first-run setup.
     """
     with conn:

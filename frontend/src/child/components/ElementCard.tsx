@@ -28,7 +28,7 @@
 // avatar coupling. Asset bytes live next to this file at
 // ``frontend/src/child/assets/periodic_table_fallback.png``.
 //
-// Visual spec from documentation/phase-m-plan.md §5.3:
+// Visual spec from docs/phase-m-plan.md §5.3:
 //   - Sprite 256×256 (responsive: clamps down on narrow viewports).
 //   - Element symbol large (~120pt equivalent via clamp()).
 //   - Element name medium (~36pt).

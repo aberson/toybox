@@ -66,7 +66,7 @@ mixing them on one screen is the single biggest cohesion risk.
 - `src/toybox/image_gen/models.py` (`ACTION_SLOTS`, `GenerationContext`)
 - `frontend/src/child/theming.ts` (Phase S persona gradients)
 - `frontend/src/child/components/PersonaAvatar.tsx` (avatar palette)
-- `documentation/investigations/local-sd-kids-ux/plan.md` § Tech grounding
+- `docs/completed/local-sd-kids-ux-investigation.md` § Tech grounding
 - `.claude/rules/code-quality.md` § One source of truth for data-shape constants
 - `CLAUDE.md` § Gotchas (single uvicorn worker; `image_gen_mode` values)
 

@@ -1,6 +1,6 @@
 """Phase O Step O2 — codegen surface for the new typed fields.
 
-Per ``documentation/phase-o-plan.md`` §5 O2: the pydantic→TS codegen
+Per ``docs/phase-o-plan.md`` §5 O2: the pydantic→TS codegen
 (``tools/gen_types_ts.py``) must emit the three new typed fields into
 ``frontend/src/shared/types.ts`` so the frontend's ``categorize()``
 helper can read them as typed values (rather than via untyped

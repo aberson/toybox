@@ -115,7 +115,7 @@ _INJECTION_NEEDLES: Final[tuple[str, ...]] = (
 
 
 class Family(StrEnum):
-    """The 10 canonical element family slugs from documentation/phase-m-plan.md §2.
+    """The 10 canonical element family slugs from docs/phase-m-plan.md §2.
 
     Member values are the lowercase strings stored in
     ``data/elements/elements.json`` ``family`` field and used in M5
@@ -551,7 +551,7 @@ def get_element(element_id: str) -> Element | None:
 # cross-family distractor. Both helpers are age-band-aware so a 3-5
 # Gold activity never offers Plutonium (9-12) as a candidate.
 #
-# Design contract (per documentation/phase-n-plan.md §5 Step N3 and §7
+# Design contract (per docs/phase-n-plan.md §5 Step N3 and §7
 # risks):
 #
 #   * RNG: caller passes a seeded ``random.Random`` instance. Matches

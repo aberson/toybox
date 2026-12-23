@@ -20,7 +20,7 @@ declared buckets. The eligibility rules are:
 
 * The natural bucket for the hour (table above) is in the eligible
   set, EXCEPT that ``wind_down`` is eligible ONLY in the inclusive
-  hour window ``19..21`` (per ``documentation/plan.md`` §451:
+  hour window ``19..21`` (per ``docs/plan.md`` §451:
   *"wind_down excluded outside 19:00-21:00"*). So at 03:00 or 23:00,
   even though the natural bucket is ``wind_down``, the eligible bucket
   set is empty.

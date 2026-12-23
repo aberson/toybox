@@ -62,7 +62,7 @@ backdrop would queue behind sprite work and the kid would watch a blank scene re
 - `src/toybox/image_gen/worker.py` (single FIFO worker, capability/breaker dispatch, static path)
 - `src/toybox/image_gen/capability.py` (capability gate, breaker)
 - `frontend/src/child/components/StepCard.tsx` (translucent card, gradient backdrop, cast sprites)
-- `documentation/plan/activity-loop.md` § Step shape / Parametric slot registry
+- `docs/plan/activity-loop.md` § Step shape / Parametric slot registry
 - `CLAUDE.md` § Gotchas (single uvicorn worker, image_gen_mode)
 - `.claude/rules/frontend-ui.md`
 

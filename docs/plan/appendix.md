@@ -307,7 +307,7 @@ Both `src/toybox/personas/library/_credits.md` and `frontend/public/sfx/_credits
 # toybox
 AI assistant for play with children. Local-first, family-private.
 
-See `documentation/plan.md` for full architecture + build plan.
+See `docs/plan.md` for full architecture + build plan.
 
 ## Quick start
 - Python 3.12 + `uv sync`
@@ -332,8 +332,8 @@ Inherits from `dev/AGENTS.md`. Project-specific:
 - DB migrations: `uv run python -m toybox.db.migrate`
 
 ## Architecture pointers
-- See `documentation/plan.md` for full architecture
-- See `documentation/operator/` for runbooks
+- See `docs/plan.md` for full architecture
+- See `docs/operator/` for runbooks
 - Single uvicorn worker — never `--workers >1` (SQLite WAL is single-writer)
 
 ## Working rules
@@ -350,14 +350,14 @@ Inherits from `dev/AGENTS.md`. Project-specific:
 
 # Toybox-specific notes for Claude Code
 - Project root: `$env:USERPROFILE\dev\toybox\`
-- Plan: `documentation/plan.md` is the source of truth
+- Plan: `docs/plan.md` is the source of truth
 - Phase boundaries: never mix phase-A work with phase-B work in one PR
 - When in doubt about ws topic shapes or DB schema, re-read the plan section, don't infer
 ```
 
 ## Operator markdown stubs
 
-Each file lives in `documentation/operator/`.
+Each file lives in `docs/operator/`.
 
 **`claude-oauth-setup.md`:**
 - Run `claude-oauth-auth` skill flow
@@ -378,7 +378,7 @@ Each file lives in `documentation/operator/`.
 - Issue template for friction reports (text body)
 
 **`recovery.md`:**
-- Recovery recipes from the [phase-d.md "Manual M5"](archive/phase-d.md#manual-m5--operator-recovery-procedures-referenced-from-documentationoperatorrecoverymd) table expanded with full commands
+- Recovery recipes from the [phase-d.md "Manual M5"](../completed/phase-d.md#manual-m5--operator-recovery-procedures-referenced-from-documentationoperatorrecoverymd) table expanded with full commands
 - Each recipe lists: symptom, prerequisites (backup first?), exact commands, verification step
 
 **`troubleshooting.md`:**

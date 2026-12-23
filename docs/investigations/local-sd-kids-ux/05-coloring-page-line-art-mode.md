@@ -29,7 +29,7 @@ Interaction: on-screen, render the PNG to a kiosk canvas and use a palette + flo
 - `src/toybox/image_gen/worker.py` — single-worker queue; `_remove_sibling_formats` format-per-slot rule.
 - `src/toybox/image_gen/models.py` — `GenerationContext`, action slots.
 - `.claude/rules/frontend-ui.md` — kiosk dev-server / port `:4000`.
-- `documentation/investigations/local-sd-kids-ux/{plan,topics}.md` — scope, tech grounding.
+- `docs/investigations/local-sd-kids-ux/{plan,topics}.md` — scope, tech grounding.
 - Kids profiles (memory): Child A 6, Child B 4.
 
 ## Open questions

@@ -348,7 +348,7 @@ def _validate_element_microgame(template: Template) -> None:
     """Phase N N2: enforce the 7-rule structural shape for templates
     carrying ``template_type === "element_microgame"``.
 
-    Rules (numbered to match documentation/phase-n-plan.md §2):
+    Rules (numbered to match docs/phase-n-plan.md §2):
 
     1. Exactly 4 steps.
     2. ``steps[1].kind == "fork"`` with ``len(choices) == 2``.
@@ -471,7 +471,7 @@ def validate_template(template: Template) -> None:
     # ----- (N2) element_microgame structural gate --------------------------
     # Phase N N2 — when ``template_type === "element_microgame"`` the
     # template MUST conform to the 7-rule shape documented in
-    # documentation/phase-n-plan.md §2. Runs BEFORE the K3 placeholder /
+    # docs/phase-n-plan.md §2. Runs BEFORE the K3 placeholder /
     # ceiling gates so a misshapen element_microgame template fails with
     # the rule-specific message instead of a less-helpful K3 ceiling
     # diagnostic (the K3 checks assume the legacy role-only shape).
@@ -531,7 +531,7 @@ def validate_template(template: Template) -> None:
     # steps. The advance-time embedded picker (``_pick_embedded_corpus_step``
     # in ``api/activities.py``) that consumed it was deleted in L5;
     # without that picker, the template's placeholder body text would
-    # render literally on the kiosk. See documentation/phase-l-plan.md.
+    # render literally on the kiosk. See docs/phase-l-plan.md.
     for idx, step in enumerate(template.steps):
         label = step.id if step.id is not None else f"index {idx}"
         if step.kind in ("song", "joke"):
@@ -540,7 +540,7 @@ def validate_template(template: Template) -> None:
                     f"template {template_id!r}: step {label!r} "
                     f"kind={step.kind!r} sets `auto=true`, but the "
                     f"embedded picker was removed in Phase L Step L5 "
-                    f"(see documentation/phase-l-plan.md). Pin a specific "
+                    f"(see docs/phase-l-plan.md). Pin a specific "
                     f"corpus entry via `corpus_id` instead."
                 )
             if step.corpus_id is None:

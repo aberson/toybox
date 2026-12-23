@@ -14,7 +14,7 @@ palette extraction — element sprites are pure text-to-image and need
 no reference photo.
 
 The operator runs this on F.5-capable hardware (see
-``documentation/operator/image-gen-runtime.md``). Pre-render gate
+``docs/operator/image-gen-runtime.md``). Pre-render gate
 (plan §5.2): ``--ids h-1 au-79 u-92`` first, then the full 118-element
 soak unflagged.
 
@@ -128,7 +128,7 @@ _MISSING_WEIGHTS_HINT = (
     "  uv run python scripts/f5_download_sd15.py\n"
     "  uv run python scripts/f5_download_lcm.py\n"
     "  uv run python scripts/f5_download_cartoon_checkpoint.py\n"
-    "See documentation/operator/image-gen-runtime.md for the full setup."
+    "See docs/operator/image-gen-runtime.md for the full setup."
 )
 
 _logger = logging.getLogger("generate_element_sprites")
@@ -166,7 +166,7 @@ def _build_pipeline() -> Any:
     except ImportError as exc:
         raise RuntimeError(
             "image_gen extras not installed. Run `uv sync --extra image_gen` "
-            "and retry. See documentation/operator/image-gen-runtime.md."
+            "and retry. See docs/operator/image-gen-runtime.md."
         ) from exc
 
     if not _CARTOON_CHECKPOINT_DIR.exists() and not _SD15_BASE_DIR.exists():

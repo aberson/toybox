@@ -22,9 +22,9 @@ What it does:
        data/models/image_gen/manifest.json
 
 GPU FLOOR: 12 GB recommended; 8 GB hosts must use the canonical config in
-documentation/operator/image-gen-runtime.md (model_cpu_offload + vae.enable_slicing()).
+docs/operator/image-gen-runtime.md (model_cpu_offload + vae.enable_slicing()).
 Empirically validated on RTX 4070 Laptop 8 GB at peak 6.11 GB / 30 s per 1024x1024 fp16
-sprite -- see documentation/runs/2026-05-06-phase-f-8gb-feasibility.md.
+sprite -- see docs/runs/2026-05-06-phase-f-8gb-feasibility.md.
 
 Re-running this script is safe; it skips files that already exist with matching size.
 """

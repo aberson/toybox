@@ -11,7 +11,7 @@ packager.
 
 READ FIRST -- the measurement protocol is the contract this script implements:
 
-    documentation/operator/storytime-spike2-audition-protocol.md
+    docs/operator/storytime-spike2-audition-protocol.md
 
 Operator flow (Windows PowerShell; run the PROJECT venv interpreter DIRECTLY):
 
@@ -169,7 +169,7 @@ SYNTH_DIR = STORY / "reference-synthetic"
 SPIKE = STORY / "spike2"
 PAGES_DIR = SPIKE / "pages"
 REPORTS_DIR = SPIKE / "reports"
-PROTOCOL_DOC = "documentation/operator/storytime-spike2-audition-protocol.md"
+PROTOCOL_DOC = "docs/operator/storytime-spike2-audition-protocol.md"
 
 # ---------------------------------------------------------------------------
 # Frozen measurement inputs
@@ -350,7 +350,7 @@ NEAR_SILENT_DBFS = -45.0
 #      the physically impossible without opining on the merely quiet.
 #      The harness already rests on this same physics elsewhere: Tier B refuses
 #      to bed-match an impostor from a reference whose floor is digital silence.
-#      Re-calibrate against the first REAL take (documentation/operator/
+#      Re-calibrate against the first REAL take (docs/operator/
 #      voice-recording-session.md) once one exists.
 PREGATE_CAPTURE_FLOOR_MIN_DBFS = -75.0
 
@@ -2078,7 +2078,7 @@ def scan_raw_for_synthetic(forbidden: dict[str, str]) -> None:
             "engine cloning ANOTHER TTS ENGINE and reports the verdict as if it "
             "were about a parent -- a clean, confident, entirely false NO-GO. "
             "Record real audio per "
-            "documentation/operator/voice-recording-session.md."
+            "docs/operator/voice-recording-session.md."
             % (len(hits), RAW_DIR, "\n    ".join(hits))
         )
 
@@ -2115,7 +2115,7 @@ def assert_captures_are_recordings(refs) -> None:
         "audition built on these measures one TTS engine cloning another and "
         "reports the verdict as if it were about a parent: a clean, confident, "
         "entirely false answer about this family. Record real audio per "
-        "documentation/operator/voice-recording-session.md."
+        "docs/operator/voice-recording-session.md."
         % (len(hits), RAW_DIR, "\n    ".join(lines))
     )
 
@@ -2765,7 +2765,7 @@ def assert_takes_held_out(refs: list[Reference]) -> list[str]:
                     "page, so a take that also reads it makes the ceiling and the "
                     "candidate share material and Gate 2 stops measuring cloning. "
                     "Re-record this take with the reference paragraphs from "
-                    "documentation/operator/voice-recording-session.md."
+                    "docs/operator/voice-recording-session.md."
                     % (ref.source.name, ref.voice, ref.take, pid, wer, HOLDOUT_MAX_WER)
                 )
         best = min(

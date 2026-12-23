@@ -66,7 +66,7 @@ Each script uses `huggingface_hub.snapshot_download` with `allow_patterns` filte
 
 ### Cartoon LoRA (optional, A/B alternative)
 
-**F.5-4 outcome (2026-05-09):** the smoke gate confirmed `TOYBOX_IMAGE_GEN_CARTOON_MODE=checkpoint` as the winner — the LoRA-mode A/B path was skip-clean because no SD 1.5 cartoon LoRA was sourced during F.5-1 (no good HF-hosted candidate without browser/auth at the time). The tiebreak rule applied: `checkpoint` is a single-model load (fewer moving parts, simpler operator setup, cleaner default). See [`documentation/runs/2026-05-09-toy-action-sprites-cartoon-smoke.md`](../runs/2026-05-09-toy-action-sprites-cartoon-smoke.md). Stick with the default unless you have a reason to want the LoRA path.
+**F.5-4 outcome (2026-05-09):** the smoke gate confirmed `TOYBOX_IMAGE_GEN_CARTOON_MODE=checkpoint` as the winner — the LoRA-mode A/B path was skip-clean because no SD 1.5 cartoon LoRA was sourced during F.5-1 (no good HF-hosted candidate without browser/auth at the time). The tiebreak rule applied: `checkpoint` is a single-model load (fewer moving parts, simpler operator setup, cleaner default). See [`docs/runs/2026-05-09-toy-action-sprites-cartoon-smoke.md`](../runs/2026-05-09-toy-action-sprites-cartoon-smoke.md). Stick with the default unless you have a reason to want the LoRA path.
 
 If you DO want to wire LoRA mode for an A/B comparison on your own host: civitai is the dominant source for SD 1.5 cartoon LoRAs. Pick one whose license permits local-private use (most do; redistribution is what's typically forbidden), download to `data/models/image_gen/cartoon_lora/pytorch_lora_weights.safetensors`, document the source + license in the manifest, and set `TOYBOX_IMAGE_GEN_CARTOON_MODE=lora` before backend restart.
 
@@ -324,10 +324,10 @@ uv run python scripts/generate_element_sprites.py --ids pr-59 --force
 
 ## Related
 
-- Plan: [`documentation/plan/phase-f-5-sprite-cartoon-redo.md`](../plan/phase-f-5-sprite-cartoon-redo.md)
-- Original Phase F plan (the now-superseded SDXL pipeline, archived 2026-05-09): [`documentation/plan/archive/phase-f-toy-action-sprites.md`](../plan/archive/phase-f-toy-action-sprites.md)
-- F9 fail report (the motivation for F.5): [`documentation/runs/2026-05-07-toy-action-sprites-smoke.md`](../runs/2026-05-07-toy-action-sprites-smoke.md)
-- Investigation that produced the F.5 design: [`documentation/runs/2026-05-08-sprite-pipeline-alternatives.md`](../runs/2026-05-08-sprite-pipeline-alternatives.md)
+- Plan: [`docs/plan/phase-f-5-sprite-cartoon-redo.md`](../completed/phase-f-5-sprite-cartoon-redo.md)
+- Original Phase F plan (the now-superseded SDXL pipeline, archived 2026-05-09): [`docs/archived-plans/phase-f-toy-action-sprites.md`](../archived-plans/phase-f-toy-action-sprites.md)
+- F9 fail report (the motivation for F.5): [`docs/runs/2026-05-07-toy-action-sprites-smoke.md`](../runs/2026-05-07-toy-action-sprites-smoke.md)
+- Investigation that produced the F.5 design: [`docs/runs/2026-05-08-sprite-pipeline-alternatives.md`](../runs/2026-05-08-sprite-pipeline-alternatives.md)
 - Per-component download scripts: [`scripts/f5_download_sd15.py`](../../scripts/f5_download_sd15.py), [`scripts/f5_download_lcm.py`](../../scripts/f5_download_lcm.py), [`scripts/f5_download_cartoon_checkpoint.py`](../../scripts/f5_download_cartoon_checkpoint.py), [`scripts/f5_download_ip_adapter.py`](../../scripts/f5_download_ip_adapter.py)
 - Template generator for F.5-3b placeholders: [`scripts/f5_generate_templates.py`](../../scripts/f5_generate_templates.py)
 - Manifest computer (regenerates `manifest.json` from on-disk files): [`scripts/f5_compute_manifest.py`](../../scripts/f5_compute_manifest.py)

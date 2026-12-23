@@ -146,7 +146,7 @@ def test_pipeline_does_not_call_enable_attention_slicing() -> None:
                 offenders.append(node.lineno)
     assert not offenders, (
         f"pipeline.py must NOT call enable_attention_slicing() (lines {offenders}) — "
-        "see documentation/operator/image-gen-runtime.md §'Canonical pipeline config' "
+        "see docs/operator/image-gen-runtime.md §'Canonical pipeline config' "
         "Rule 2."
     )
 

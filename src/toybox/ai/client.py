@@ -407,7 +407,7 @@ __all__ = [
 
 if __name__ == "__main__":  # pragma: no cover - thin alias for plan parity
     # ``python -m toybox.ai.client --check`` is the form the M1 setup
-    # step references in ``documentation/plan.md``. We delegate to the
+    # step references in ``docs/plan.md``. We delegate to the
     # package's __main__ so there's a single source of truth.
     import sys
 

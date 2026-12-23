@@ -149,7 +149,7 @@ INFO toybox.app: image-gen capability=False reason=image-gen disabled via TOYBOX
 **No code changes required:** [`src/toybox/image_gen/pipeline.py`](../../src/toybox/image_gen/pipeline.py) `DEFAULT_CARTOON_MODE = "checkpoint"` is already the shipping default. The `.env` file doesn't pin the var (relies on the default), which is correct.
 
 **Doc updates landed:**
-- [`documentation/operator/image-gen-runtime.md`](../operator/image-gen-runtime.md) — "Cartoon LoRA" section: added F.5-4 outcome callout pointing at this run-doc, recorded the tiebreak rationale, kept the LoRA install path documented for future opt-in.
+- [`docs/operator/image-gen-runtime.md`](../operator/image-gen-runtime.md) — "Cartoon LoRA" section: added F.5-4 outcome callout pointing at this run-doc, recorded the tiebreak rationale, kept the LoRA install path documented for future opt-in.
 - This run-doc: full procedure + agent-side validation + decision rationale.
 
 **Doc updates deferred** (filed as follow-ups to the next phase, not blocking F.5-4/F.5-5):

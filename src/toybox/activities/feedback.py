@@ -6,7 +6,7 @@ Two responsibilities:
    sorted, deduped slot values that template would substitute) has a
    stable :func:`compute_signature` derived from
    ``sha256("{template_id}:{slot_fingerprint}")`` per
-   ``documentation/plan.md`` §"feedback table". The fingerprint is the
+   ``docs/plan.md`` §"feedback table". The fingerprint is the
    sorted ``slot=value`` pairs joined by ``,`` — sorting is the
    load-bearing step that makes the same slot-set produce the same
    signature regardless of insertion order.
@@ -32,7 +32,7 @@ Why weight multipliers and not time windows: fewer moving parts. A
 weight pipeline is one ``GROUP BY`` query plus a Python dict; a time
 window means another column on ``feedback`` (or filtering by
 ``created_at``) and a clock dependency. The Phase D step 20 spec
-allows either — see ``documentation/plan.md`` §"Phase D — Polish"
+allows either — see ``docs/plan.md`` §"Phase D — Polish"
 step 20 row.
 """
 
@@ -140,7 +140,7 @@ def slot_fingerprint(slot_values: Sequence[str]) -> str:
 def compute_signature(template_id: str, slot_values: Sequence[str]) -> str:
     """Compute the anti-signal signature for a candidate.
 
-    Formula (per GitHub issue #25 and ``documentation/plan.md``
+    Formula (per GitHub issue #25 and ``docs/plan.md``
     §"feedback table"):
 
     ::

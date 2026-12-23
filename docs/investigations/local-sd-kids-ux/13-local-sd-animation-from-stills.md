@@ -31,8 +31,8 @@ Overnight-batch realism: per Phase U, ~140 stills ran in ~75 min on this single-
 - `src/toybox/image_gen/animate.py` — AnimateDiff/AnimateLCM wrapper (Phase U; identity-loss failure).
 - `src/toybox/image_gen/pipeline.py` — SD 1.5 + LCM 4-step + IP-Adapter Plus still pipeline (anchor stills).
 - `frontend/src/child/components/ToyActionSprite.module.css` — shipped CSS intro keyframes + `idleBob` (model-free current state).
-- `documentation/plan/archive/phase-u-plan.md` — AnimateDiff batch; A/B/C compare; overnight-batch timing.
-- `documentation/plan/awaiting-uat/phase-v-plan.md` — hybrid SVD idle + CSS slot-entry design.
+- `docs/archived-plans/phase-u-plan.md` — AnimateDiff batch; A/B/C compare; overnight-batch timing.
+- `docs/archived-plans/phase-v-plan.md` — hybrid SVD idle + CSS slot-entry design.
 - Incident: SVD `idle.webp` garbled, removed in commit `4d592ae` (2026-06-21).
 - `MEMORY.md` → `project_phase_u_complete_2026-06-07`, `project_phase_v_status_2026-06-07`.
 
