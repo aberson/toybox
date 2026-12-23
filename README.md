@@ -16,7 +16,7 @@ Both share types, ws envelopes, and the same FastAPI backend — one async proce
 <table>
 <tr>
 <td width="25%" valign="top" align="center">
-<a href="documentation/images/personas-grid.png"><img src="documentation/images/personas-grid.png" alt="Four illustrated AI persona avatars — Inspector Pip the detective, Marvelous the Wizard, Princess Lyra, and Professor Iridia" width="100%"></a>
+<a href="docs/images/personas-grid.png"><img src="docs/images/personas-grid.png" alt="Four illustrated AI persona avatars — Inspector Pip the detective, Marvelous the Wizard, Princess Lyra, and Professor Iridia" width="100%"></a>
 <br/><sub><b>Personas</b><br/>Four AI characters the child picks — each with an illustrated avatar, color, and voice</sub>
 </td>
 <td width="25%" valign="top" align="center">
@@ -28,15 +28,15 @@ Both share types, ws envelopes, and the same FastAPI backend — one async proce
 <br/><sub><b>Toy action sprites</b><br/>10 action poses overlay on the active toy mid-activity</sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="documentation/images/kiosk-persona.png"><img src="documentation/images/kiosk-persona.png" alt="Child kiosk at iPad landscape — Inspector Pip persona avatar over a scene backdrop with a large readable step card" width="100%"></a>
+<a href="docs/images/kiosk-persona.png"><img src="docs/images/kiosk-persona.png" alt="Child kiosk at iPad landscape — Inspector Pip persona avatar over a scene backdrop with a large readable step card" width="100%"></a>
 <br/><sub><b>iPad kiosk</b><br/>Full-bleed PWA over LAN, locked to one app via Guided Access</sub>
 </td>
 </tr>
 </table>
 
-> **25 → 1,361 activity templates** across 14 phases shipped, fully on-device. Catalog grows by parent approvals → labeled events → SFT corpus — which is currently **empty by construction**, not merely under-quota: all labeled events to date are template-path with no judge scores, so `eval_dump --sft-export` yields 0 rows (see the [local-model research](documentation/research/2026-08-18-local-model-vs-claude-research.md) before resuming Phase E).
+> **25 → 1,361 activity templates** across 14 phases shipped, fully on-device. Catalog grows by parent approvals → labeled events → SFT corpus — which is currently **empty by construction**, not merely under-quota: all labeled events to date are template-path with no judge scores, so `eval_dump --sft-export` yields 0 rows (see the [local-model research](docs/research/2026-08-18-local-model-vs-claude-research.md) before resuming Phase E).
 >
-> **iPad UAT 11/12 PASS** at Phase M close (2026-05-18) — kiosk runs as a Guided Access app on a real iPad over Wi-Fi LAN. **2,788 pytest + 897 vitest** green on master (2026-07-03); Phase Z (persona voices — server-rendered Kokoro-82M neural TTS clips with Web Speech fallback, issues #3–#9 closed) is **code-shipped** with the M1 audition + M2 real-engine smoke **desk-side PASS 2026-08-23** (32/32 audition WAVs; propose→approve→render→serve round trip on the real engine — [run doc](documentation/runs/2026-08-23-phase-z-m1-m2-desk.md)); operator listen/casting sign-off + M3 iPad UAT remain ([#10](https://github.com/aberson/toybox/issues/10)–[#12](https://github.com/aberson/toybox/issues/12)); Phase Y (scene backdrops) is **complete** (Manual UAT M1+M2 PASS 2026-06-23); Phase W (play depth) and Phase X (room import) are code-shipped and awaiting iPad UAT ([#223](https://github.com/aberson/toybox/issues/223)). Fully offline once whisper-small + persona avatars + element sprites are cached locally — and every persona voice clip renders on-CPU at home.
+> **iPad UAT 11/12 PASS** at Phase M close (2026-05-18) — kiosk runs as a Guided Access app on a real iPad over Wi-Fi LAN. **2,788 pytest + 897 vitest** green on master (2026-07-03); Phase Z (persona voices — server-rendered Kokoro-82M neural TTS clips with Web Speech fallback, issues #3–#9 closed) is **code-shipped** with the M1 audition + M2 real-engine smoke **desk-side PASS 2026-08-23** (32/32 audition WAVs; propose→approve→render→serve round trip on the real engine — [run doc](docs/runs/2026-08-23-phase-z-m1-m2-desk.md)); operator listen/casting sign-off + M3 iPad UAT remain ([#10](https://github.com/aberson/toybox/issues/10)–[#12](https://github.com/aberson/toybox/issues/12)); Phase Y (scene backdrops) is **complete** (Manual UAT M1+M2 PASS 2026-06-23); Phase W (play depth) and Phase X (room import) are code-shipped and awaiting iPad UAT ([#223](https://github.com/aberson/toybox/issues/223)). Fully offline once whisper-small + persona avatars + element sprites are cached locally — and every persona voice clip renders on-CPU at home.
 
 ## What makes this different
 
@@ -47,9 +47,9 @@ Most "home AI" devices stream audio off-box, route through a vendor account, or 
 - **No app store, no cloud account, no installer.** Child kiosk is a PWA installed via Safari → Add to Home Screen → Guided Access. The home machine binds `0.0.0.0` with `TOYBOX_LAN_IP` set and the iPad connects directly over Wi-Fi.
 - **Capability-gated.** Every Claude call goes through a capability gate so a network outage degrades to a fully-offline curated activity generator with no behavior change for the child.
 
-The architecture is family-agnostic — the test case happens to be two real kids (a 6-year-old early-reader and a 4-year-old Periodic-Table-fascinated pre-reader), which is why elements and SEL templates are both load-bearing in the catalog.
+The architecture is family-agnostic. It was built for and tested with a real family, which is why both the chemical-elements and the social-emotional templates are in the catalog.
 
-**Deep dives:** [Architecture](documentation/plan/architecture.md) · [Data model](documentation/plan/data-model.md) · [API](documentation/plan/api.md) · [Activity loop](documentation/plan/activity-loop.md) · [Runtime](documentation/plan/runtime.md) · [Risks](documentation/plan/risks.md)
+**Deep dives:** [Architecture](docs/plan/architecture.md) · [Data model](docs/plan/data-model.md) · [API](docs/plan/api.md) · [Activity loop](docs/plan/activity-loop.md) · [Runtime](docs/plan/runtime.md) · [Risks](docs/plan/risks.md)
 
 ---
 
@@ -84,7 +84,7 @@ The architecture is family-agnostic — the test case happens to be two real kid
 
 The mic loop and the activity loop are deliberately the same loop. Chatter while an activity is running feeds back into the trigger NLP — saying "let's play unicorns" mid-activity surfaces a fresh suggestion on the parent's tab without interrupting what's already on the kiosk. The parent decides whether to queue, advance, or replace.
 
-**Read the full pipeline:** [activity-loop.md](documentation/plan/activity-loop.md) · [runtime.md](documentation/plan/runtime.md)
+**Read the full pipeline:** [activity-loop.md](docs/plan/activity-loop.md) · [runtime.md](docs/plan/runtime.md)
 
 ---
 
@@ -120,7 +120,7 @@ The mic loop and the activity loop are deliberately the same loop. Chatter while
 
 Every activity has a slot for a persona (Wizard / Princess / Detective / Periodic-Table Professor, plus parent-grown ones), a theme (from a 12-theme corpus), and a reward type (song / joke / element microgame). The branching templates encode two binary forks per script and tag each fork with the persona role taxonomy + theme allowlist so the resolver can pick a script that respects per-toy and per-child constraints.
 
-**Read the catalog mechanics:** [data-model.md](documentation/plan/data-model.md) · [phase-l-plan.md](documentation/plan/archive/phase-l-plan.md) (rewards as per-activity reward TYPES)
+**Read the catalog mechanics:** [data-model.md](docs/plan/data-model.md) · [phase-l-plan.md](docs/completed/phase-l-plan.md) (rewards as per-activity reward TYPES)
 
 ---
 
@@ -160,7 +160,7 @@ Every activity has a slot for a persona (Wizard / Princess / Detective / Periodi
 
 Persona avatar reacts to advance / branch / reward events via ws. Step cards advance forward only; "step back across a branch choice" was an emergent fix in Phase G UAT. The reward step renders before the activity transitions to `completed` — the two-phase terminal advance pattern from Phase L keeps `state=running` while the reward is on-screen, Phase 2 dismiss completes the activity.
 
-**Read the kiosk wiring:** [api.md](documentation/plan/api.md) (ws envelopes + topics)
+**Read the kiosk wiring:** [api.md](docs/plan/api.md) (ws envelopes + topics)
 
 ---
 
@@ -261,7 +261,7 @@ uv run python -m toybox.db.migrate
 # Pre-download whisper + VAD models (optional; lazy on first use otherwise)
 uv run python -m toybox.audio.stt --download
 
-# Set up Claude OAuth (see documentation/operator/claude-oauth-setup.md)
+# Set up Claude OAuth (see docs/operator/claude-oauth-setup.md)
 # Token written to %USERPROFILE%\.toybox\secrets.json on Windows
 
 # Verify
@@ -292,7 +292,7 @@ Vite pins `server.port: 4000, strictPort: true` and proxies `/api` + `/ws` to th
 
 <summary><b>Run on iPad (kiosk)</b></summary>
 
-The child kiosk runs on a real iPad over the home Wi-Fi LAN — no proxy, no cloud, no app-store install. Full procedure with troubleshooting is in [documentation/operator/ipad-setup.md](documentation/operator/ipad-setup.md). Quick path:
+The child kiosk runs on a real iPad over the home Wi-Fi LAN — no proxy, no cloud, no app-store install. Full procedure with troubleshooting is in [docs/operator/ipad-setup.md](docs/operator/ipad-setup.md). Quick path:
 
 **Prereqs (on the home machine):**
 
@@ -358,7 +358,7 @@ Backend `2,288 pytest pass / 6 skipped`, frontend `682 vitest pass`, 0 type erro
 - **Default bind 127.0.0.1.** LAN binding requires a parent PIN; startup guard refuses non-loopback host without one (a startup invariant, not a documented convention).
 - **Mic-hot indicator as a first-class UI element.** Constant-on visual signal that mic capture is live, visible from across the room.
 
-Full design rationale, schema, and listening-pipeline data flow live in [documentation/master-plan.md](documentation/master-plan.md) and the per-topic deep dives under [documentation/plan/](documentation/plan/).
+Full design rationale, schema, and listening-pipeline data flow live in [docs/plans/master_plan.md](docs/plans/master_plan.md) and the per-topic deep dives under [docs/plan/](docs/plan).
 
 </details>
 
@@ -368,8 +368,8 @@ Full design rationale, schema, and listening-pipeline data flow live in [documen
 
 ```
 toybox/
-├── documentation/
-│   ├── master-plan.md                # canonical plan + status (only plan in root)
+├── docs/
+│   ├── master-plan.md                # canonical plan + remaining steps (only plan in root)
 │   ├── plan/                         # reference sub-docs + active phase plans (phase-e/w/x)
 │   ├── plan/awaiting-uat/            # code-shipped, operator UAT still open (O,P,Q,R,S,T,V)
 │   ├── plan/archive/                 # completed / superseded phase plans
@@ -404,9 +404,9 @@ toybox/
 
 <summary><b>Development process</b></summary>
 
-`/build-phase --plan documentation/<phase>-plan.md` per phase. Steps within a phase use `/build-step` (or `/build-step-tdd` for schema/CRUD work). The full skill pipeline lives in `dev/CLAUDE.md`: `/plan-init` or `/plan-feature` → `/plan-review` → `/plan-wrap` → `/repo-init` or `/repo-sync` → `/build-phase` → `/repo-update`.
+`/build-phase --plan docs/<phase>-plan.md` per phase. Steps within a phase use `/build-step` (or `/build-step-tdd` for schema/CRUD work). The full skill pipeline lives in `dev/CLAUDE.md`: `/plan-init` or `/plan-feature` → `/plan-review` → `/plan-wrap` → `/repo-init` or `/repo-sync` → `/build-phase` → `/repo-update`.
 
-Phase plans live at `documentation/<name>-plan.md`. Each plan step has an `**Issue:** #N` link to a GitHub issue; build-phase walks the plan in order and dispatches `/build-step` per step. UAT happens via bundled iPad sessions at phase close (operator-step format documented in [`dev/.claude/rules/plan-and-issue-flow.md`](../dev/.claude/rules/plan-and-issue-flow.md) §"Operator-type steps must not produce code artifacts").
+Phase plans live at `docs/<name>-plan.md`. Each plan step has an `**Issue:** #N` link to a GitHub issue; build-phase walks the plan in order and dispatches `/build-step` per step. UAT happens via bundled iPad sessions at phase close (operator-step format documented in [`dev/.claude/rules/plan-and-issue-flow.md`](../.claude/rules/plan-and-issue-flow.md) §"Operator-type steps must not produce code artifacts").
 
 </details>
 
@@ -414,7 +414,7 @@ Phase plans live at `documentation/<name>-plan.md`. Each plan step has an `**Iss
 
 <summary><b>Phase status (full audit trail)</b></summary>
 
-**Phase M COMPLETE 2026-05-18 at master `a096e11`.** All 14 step issues closed (#153–#166) + umbrella [#152](https://github.com/aberson/toybox/issues/152) closed. M2b sprite render + M7b TTS render + M14 iPad UAT all shipped in the operator session. **UAT verdict: 11/12 PASS, 1 DEFERRED** (row #4 `shrink_into_helium_balloon_voyage` blocked by defect D2 — re-test scheduled in Phase N N6 [#176](https://github.com/aberson/toybox/issues/176) once N0 [#168](https://github.com/aberson/toybox/issues/168) ships). Exceeds 10/12 quality bar. UAT run-doc: [`documentation/runs/2026-05-18-phase-m-uat.md`](documentation/runs/2026-05-18-phase-m-uat.md).
+**Phase M COMPLETE 2026-05-18 at master `a096e11`.** All 14 step issues closed (#153–#166) + umbrella [#152](https://github.com/aberson/toybox/issues/152) closed. M2b sprite render + M7b TTS render + M14 iPad UAT all shipped in the operator session. **UAT verdict: 11/12 PASS, 1 DEFERRED** (row #4 `shrink_into_helium_balloon_voyage` blocked by defect D2 — re-test scheduled in Phase N N6 [#176](https://github.com/aberson/toybox/issues/176) once N0 [#168](https://github.com/aberson/toybox/issues/168) ships). Exceeds 10/12 quality bar. UAT run-doc: [`docs/runs/2026-05-18-phase-m-uat.md`](docs/runs/2026-05-18-phase-m-uat.md).
 
 **Phase M UAT surfaced 3 defects + 1 feature request — folded into 2 follow-up phases (14 issues minted at /repo-sync):**
 
@@ -442,3 +442,6 @@ MIT — see [LICENSE](LICENSE). Family-private project; the code is MIT but no w
 - Built alongside two kids who actually play with it.
 - Persona avatars and element sprites are generated locally with Stable Diffusion 1.5 + LCM-LoRA (`scripts/generate_persona_avatars.py`, `scripts/generate_element_sprites.py`); element sprites add a Pillow periodic-table-cell overlay.
 - Songs voiced via Coqui XTTS-v2.
+
+
+Planning: [master plan](docs/plans/master_plan.md), [effort estimates](docs/plans/build-estimates.md), [reconciliation and exact source map](docs/plan-reconciliation/migration.json). Completed evidence is in `docs/completed/`; merged originals are in `docs/archived-plans/`. Operator acceptance and existing holds remain open.
